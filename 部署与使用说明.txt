@@ -20,7 +20,10 @@
 页面构建号：build 2026-12-16-N
 
 【当前线上状态 · 2026-12-17 已上线】
-  正式站点：https://fruit-king.203257482.workers.dev/
+  ★ 手机可直接打开的站点（GitHub Pages，2026-12-17 部署并实测通过）：
+      https://peteryim050207-hue.github.io/fruit-king/
+      （无需代理、无需备案；页面、Supabase 跨域、真实 AI 推荐均已在线实测）
+  备选/镜像：https://fruit-king.203257482.workers.dev/ （Cloudflare Worker；国内直连受 workers.dev 域名污染影响，需代理）
   Supabase 项目 tmobeywjnhfgbahbfjug 已执行最新 schema2.sql；
   Edge Function fruit-ai 已部署，DASHSCOPE_API_KEY / VISION_MODEL / PICK_MODEL 已设置；
   已用真实账号在线上完成视觉识别、识别记录、成就领取和「吃什么水果呢」真实模型调用验证。
