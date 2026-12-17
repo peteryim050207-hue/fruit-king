@@ -1,4 +1,4 @@
-水果大王 · 云版部署与使用说明（第 9-11 轮 · 更新 2026-12-17）
+水果大王 · 云版部署与使用说明（第 9-12 轮 · 更新 2026-12-17）
 ================================================================
 
 这一版在上一版（云账号 + 切水果 + 升级树 + 抽卡收藏）的基础上，完成了用户列的 8 项：
@@ -31,14 +31,24 @@
   · `fk_profiles.coins` 默认值、`fk_reset_self` 重置值、前端离线默认值均已改为 0；
     新账号通过「切水果」等服务端记账功能赚币，初始为 0 也一致。
 
-页面构建号：build 2026-12-17-C
+第 12 轮新增（2026-12-17，构建 build 2026-12-17-D）：
+  · 更新公告：登录后自动弹出最新一版更新内容；可勾选「不再弹出更新公告」，设置里也能重新开启。
+  · 右上角顶栏：左边实时在线人数（绿点 + 在线 N 人，约 20 秒心跳刷新）；右边 👥 好友按钮 + ⚙️ 设置按钮。
+    首页中间菜单的「果友与排行」按钮已移除，好友/排行榜/识别记录/成就仍在社交页（好友按钮进入）。
+  · 游客可先逛首页：未登录时也能看到首页与右上角「未登录 / 点击登录」个人主页按钮；
+    点个人主页按钮弹出可关闭的登录框；点中间主功能按钮会提示「请登录后使用，点右上角个人主页登录」。
+  · 不是水果提示：AI 识别完成后若大模型判断不是水果，弹出「这个不是水果」提示（带换一张照片 / 知道了）。
+  · 在线人数服务端：新增 `schema3.sql`（`fk_online` 表 + `fk_online_beat(p_cid)` RPC，anon/authenticated 可执行）。
+    本项目已在线上执行 schema3 并验证 anon 权限。
+
+页面构建号：build 2026-12-17-D
 
 【当前线上状态 · 2026-12-17 已上线】
   ★ 手机可直接打开的站点（GitHub Pages，2026-12-17 部署并实测通过）：
       https://peteryim050207-hue.github.io/fruit-king/
       （无需代理、无需备案；页面、Supabase 跨域、真实 AI 推荐均已在线实测）
   备选/镜像：https://fruit-king.203257482.workers.dev/ （Cloudflare Worker；国内直连受 workers.dev 域名污染影响，需代理）
-  Supabase 项目 tmobeywjnhfgbahbfjug 已执行最新 schema2.sql；
+  Supabase 项目 tmobeywjnhfgbahbfjug 已执行最新 schema2.sql 与 schema3.sql；
   Edge Function fruit-ai 已部署，DASHSCOPE_API_KEY / VISION_MODEL / PICK_MODEL 已设置；
   已用真实账号在线上完成视觉识别、识别记录、成就领取和「吃什么水果呢」真实模型调用验证。
   注意：workers.dev 域名在中国大陆部分网络会被 DNS 污染，浏览器需要开启代理（本机 Clash 已开），
@@ -53,6 +63,7 @@ cards/                        253 张卡图（缩略图 + 大图，约 16 MB，�
 music/                        3 首原创 BGM（mp3，约 0.8 MB）+ track-info.json，必须与页面一起上传
 schema.sql                    第 1-7 轮基础建表/记账函数（新项目第一次要先跑）
 schema2.sql                   第 8/9 轮增量（本项目必须重跑最新版一次，已幂等）
+schema3.sql                   第 12 轮增量：在线人数表 fk_online + fk_online_beat()（anon 可执行）
 supabase/functions/fruit-ai/index.ts   单文件 Edge Function（水果识别 + 吃什么水果推荐）
 supabase/functions/fruit-ai/handler.js 同一逻辑的可测试源码（Node 测试使用；index.ts 由它生成）
 supabase/config.toml          Supabase CLI 最小配置（project_id 已指向当前项目）
@@ -72,6 +83,7 @@ supabase/config.toml          Supabase CLI 最小配置（project_id 已指向�
   并把成就从旧版的 32 项收敛到 28 项。
   自检应看到：成就数=28、变幻卡数=29、大类成员数=164、抽卡池数=224、卡池总数=253。
   如果新项目还没跑过基础 schema.sql，请先跑 schema.sql，再跑 schema2.sql。
+  最后再跑 schema3.sql（在线人数）。本项目线上这两个都已经执行；重部署只需跑没有跑过的部分。
 
 第 2 步：部署内置 AI 网关 Edge Function（只需做一次）
   这一步是把大模型 Key 放到服务端。做完之后，所有用户打开网页都不必输入任何配置。
@@ -163,13 +175,14 @@ supabase/config.toml          Supabase CLI 最小配置（project_id 已指向�
   变幻卡「每一种白卡各 10 张」规则（故意少 1 张拒绝且原子不扣；每种恰扣 10 张）。
 · test-fruit-ai.js：27 项通过 — Edge Function 处理器：登录校验、vision/pick 提示词与返回、
   pick 白名单、上游 429/非 JSON/缺 Key 的错误映射、响应不泄露 Key。
-· e2e-round9.js：61 项通过 — 真实无头 Chrome 390×844 手机视口（含初始水果币 = 0 断言）；
+· e2e-round9.js：82 项通过 — 真实无头 Chrome 390×844 手机视口（含初始水果币 = 0、游客模式、更新公告、
+  右上角好友、在线人数、不是水果提示等第 12 轮断言）；
   无配置直接上传识别成功、识别记录写入（水果/品种/成熟时期/时间）、
   右下角成就按钮领取+10000、好友添加与好友排行榜、
   吃什么水果呢三组选择→3 种推荐、变幻卡明细与解锁自动扣 10 张、无控制台异常；
   第 10 轮新增：设置按钮在右上角第一行最右、3 首 BGM 可播放/切换、音量 60% 与曲目持久化、
   背景音乐关闭/重开、切水果音效开关与持久化均通过。
-· test-cloud.js 36 项通过（云账号/记账回归）；chk-out8.js 52 项通过；test-pglite-round9.mjs 39 项通过。
+· test-cloud.js 39 项通过（云账号/记账/游客启动回归）；chk-out8.js 53 项通过；test-pglite-round9.mjs 39 项通过。
 · test-pglite-round9.mjs：39 项通过 — 在 PGlite（PostgreSQL WASM 内核）里真实执行
   schema.sql + schema2.sql，验证了真实 PL/pgSQL 的邀请码、好友互关/双向解除、排行榜、
   识别记录、成就领取+10000（0 好友不会白拿「榜上/登顶」）、变幻卡逐种校验/原子扣减/JSONB 进度、重置存档。
@@ -177,7 +190,7 @@ supabase/config.toml          Supabase CLI 最小配置（project_id 已指向�
   新账号 cards_total 默认仍是 211、重置后卡池总数与成就/记录未清空。
 · 上线后真实线上验证（2026-12-17，真实 Cloudflare 页面 + 真实 Supabase + 真实 qwen3-vl-plus / qwen-plus）：6 项通过 —
   线上页面 build 2026-12-16-N 加载；上传真实红苹果静物照片，qwen3-vl-plus 约 8.9 秒返回「苹果 / 刚好成熟」；
-  识别记录（苹果 / 红富士 / 刚好成熟 / 时间）写入线上库；线上领取「初次见面」余额 1,000,000 → 1,010,000；
+  识别记录（苹果 / 红富士 / 刚好成熟 / 时间）写入线上库；线上领取「初次见面」余额 1,000,000 → 1,010,000（该次验证在第 11 轮初始币改为 0 之前，新账号现在是 0 → 10,000）；
   「吃什么水果呢」选 运动后·酸甜·补水解渴，qwen-plus 返回 3 种推荐（橙子、哈密瓜、草莓）及份量/提醒；
   全程无未捕获 JS 异常。测试账号已用 admin 接口删除。
 · 真实数据库 RPC 冒烟 14 项也全部通过（28 项成就、29 张变幻卡、邀请码、识别记录、成就奖励、Edge 白名单等）。

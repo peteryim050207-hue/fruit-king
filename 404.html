@@ -916,6 +916,83 @@ img { max-width: 100%; display: block; }
   .set-eq i { animation: none; }
   .settings-btn, .set-track, .set-switch .set-slider, .set-switch .set-slider::after { transition: none; }
 }
+/* ---------- 第 12 轮：首页顶栏 / 在线人数 / 好友入口 ---------- */
+#view-home { padding-top: 62px; }
+.home-topbar {
+  position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); left: 18px; right: 18px; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none;
+}
+.home-topbar > * { pointer-events: auto; }
+.online-pill {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 5px 11px 5px 9px;
+  border-radius: 999px; border: 1.5px solid rgba(255,255,255,.95); background: rgba(255,255,255,.84);
+  box-shadow: 0 3px 10px rgba(200,130,60,.15); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-size: 11.5px; font-weight: 800; line-height: 1.2; color: #664322; white-space: nowrap;
+}
+.online-dot {
+  flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2fbf6a;
+  box-shadow: 0 0 0 3px rgba(47,191,106,.14); animation: onlinePulse 2s ease-in-out infinite;
+}
+.online-pill b { color: #d35d14; font-size: 13px; font-variant-numeric: tabular-nums; }
+.online-pill.is-offline .online-dot { background: #c4b39b; box-shadow: none; animation: none; }
+@keyframes onlinePulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(47,191,106,.14); } 50% { box-shadow: 0 0 0 6px rgba(47,191,106,0); } }
+.home-top-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.friends-btn { font-size: 20px; }
+.friends-btn:hover { transform: translateY(-2px); background: #f0f9ff; }
+.friends-btn .top-badge {
+  position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
+  display: inline-grid; place-items: center; border-radius: 999px; border: 2px solid #fffaf0;
+  background: #e84c4c; color: #fff; font-size: 10.5px; font-weight: 900; line-height: 1;
+  box-shadow: 0 2px 5px rgba(160,35,35,.3);
+}
+.friends-btn .top-badge.badge-live { background: #e84c4c; box-shadow: 0 2px 5px rgba(160,35,35,.3); }
+.auth-close {
+  position: absolute; top: 16px; right: 16px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center;
+  border: 2px solid rgba(255,255,255,.85); border-radius: 50%; background: rgba(255,255,255,.92);
+  color: #7a4c1e; font: inherit; font-size: 23px; line-height: 1; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(90,50,15,.2);
+}
+.auth-close:active { transform: scale(.93); }
+
+/* ---------- 更新公告弹窗 ---------- */
+.update-panel { max-width: 450px; }
+.update-head { display: flex; align-items: center; gap: 9px; }
+.update-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+  background: linear-gradient(135deg,#ffbd4a,#ff8d3c); color: #472505; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+}
+.update-version { font-size: 10.5px; color: #a08361; margin-left: auto; white-space: nowrap; }
+.update-head .settings-x { margin-left: 0; }
+.update-panel .settings-title { margin-top: 9px; font-size: 21px; }
+.update-list { display: grid; gap: 7px; margin-top: 12px; }
+.update-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: 13px;
+  background: rgba(255,255,255,.72); border: 1px solid rgba(200,150,80,.15);
+  font-size: 12.5px; line-height: 1.65; color: #614321;
+}
+.update-item .ui-ic { flex: none; font-size: 16px; line-height: 1.3; }
+.update-item b { color: #5b3312; }
+.update-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.update-never { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #8a6b49; cursor: pointer; }
+.update-never input { width: 16px; height: 16px; margin: 0; accent-color: #ff9645; cursor: pointer; }
+.update-ok { flex: none; min-width: 106px; min-height: 42px; border-radius: 14px; font-size: 13.5px; font-weight: 900; }
+
+/* ---------- 不是水果提示 ---------- */
+.not-fruit-panel { max-width: 360px; text-align: center; padding-top: 24px; padding-bottom: 20px; }
+.not-fruit-art { font-size: 58px; line-height: 1; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(200,120,30,.2)); }
+.not-fruit-panel .settings-title { font-size: 24px; margin: 0; }
+.not-fruit-msg { margin: 9px 0 0; font-size: 13px; line-height: 1.75; color: #84623e; }
+.not-fruit-msg b { color: #b25e16; }
+.not-fruit-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+.not-fruit-actions button { flex: 1 1 120px; min-height: 44px; border-radius: 14px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+@media (max-width: 380px) {
+  .home-topbar { left: 14px; right: 14px; }
+  .online-pill { padding: 4px 9px 4px 8px; font-size: 11px; gap: 5px; }
+  .online-pill b { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .online-dot { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -924,12 +1001,29 @@ img { max-width: 100%; display: block; }
 
 <!-- SECTION: view-home -->
 <main class="app view" id="view-home">
+  <div class="home-topbar">
+    <div class="online-pill" id="onlinePill" title="实时在线人数：最近 75 秒内在线">
+      <span class="online-dot" aria-hidden="true"></span>
+      <span>在线 <b id="onlineNow">—</b> 人</span>
+    </div>
+    <div class="home-top-actions">
+      <button class="settings-btn friends-btn" id="btnFriendsTop" type="button" aria-label="打开果友与排行榜" title="果友与排行榜">
+        <span aria-hidden="true">👥</span>
+        <span class="top-badge" id="socBadge" hidden></span>
+      </button>
+      <button class="settings-btn" id="btnSettings" type="button" aria-label="打开设置" title="设置">
+        <span aria-hidden="true">⚙️</span>
+        <span class="music-dot" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
   <header class="statusbar">
     <div class="stat stat-card">
       <span class="stat-icon" aria-hidden="true">🎴</span>
       <span class="stat-text">
         <span class="stat-label">卡牌收集</span>
-        <span class="stat-value"><span id="cardNow">0</span><span class="total">/<span id="cardAll">60</span> 张</span></span>
+        <span class="stat-value"><span id="cardNow">0</span><span class="total">/<span id="cardAll">253</span> 张</span></span>
       </span>
     </div>
     <div class="stat stat-coin">
@@ -940,10 +1034,6 @@ img { max-width: 100%; display: block; }
       </span>
     </div>
     <span class="spacer"></span>
-    <button class="settings-btn" id="btnSettings" type="button" aria-label="打开设置" title="设置">
-      <span aria-hidden="true">⚙️</span>
-      <span class="music-dot" aria-hidden="true"></span>
-    </button>
   </header>
 
   <section class="hero">
@@ -951,7 +1041,7 @@ img { max-width: 100%; display: block; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-C</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-D</b></span>
   </section>
 
   <nav class="menu">
@@ -1004,16 +1094,6 @@ img { max-width: 100%; display: block; }
       <span class="mi-arrow" aria-hidden="true">›</span>
     </button>
 
-    <button class="menu-item mi-coll" type="button" data-nav="social">
-      <span class="mi-icon" aria-hidden="true">🏅</span>
-      <span class="mi-body">
-        <span class="mi-title">果友与排行</span>
-        <span class="mi-desc">邀请码互关 · 好友排行榜 · 识别记录 · 变幻卡</span>
-      </span>
-      <span class="badge" id="socBadge" hidden></span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
-
     <button class="menu-item mi-coll" type="button" data-nav="collection">
       <span class="mi-icon" aria-hidden="true">🃏</span>
       <span class="mi-body">
@@ -1034,7 +1114,7 @@ img { max-width: 100%; display: block; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-C</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-D</span></p>
     </span>
   </header>
 
@@ -1418,7 +1498,46 @@ img { max-width: 100%; display: block; }
       </div>
     </section>
 
+    <section class="settings-section">
+      <div class="set-row">
+        <span class="set-icon" aria-hidden="true">📣</span>
+        <span class="set-body"><b>更新公告</b><small>有新版本时，登录后弹出更新内容</small></span>
+        <label class="set-switch"><input id="settingsUpdatesToggle" type="checkbox" checked><span class="set-slider"></span></label>
+      </div>
+    </section>
+
     <p class="settings-tip">🎼 音乐为水果大王原创 · 程序合成 · 设置自动保存在本机</p>
+  </div>
+</div>
+
+<!-- SECTION: update-announcement -->
+<div class="settings-modal update-modal" id="updateModal" hidden role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+  <div class="settings-panel update-panel">
+    <div class="update-head">
+      <span class="update-badge" id="updateBadge">✨ 第 12 轮更新</span>
+      <span class="update-version" id="updateVersion"></span>
+      <button class="settings-x" id="updateClose" type="button" aria-label="关闭更新公告">×</button>
+    </div>
+    <h2 class="settings-title" id="updateTitle">更顺手、更好玩的果园</h2>
+    <p class="settings-sub" id="updateLead"></p>
+    <div class="update-list" id="updateList"></div>
+    <div class="update-foot">
+      <label class="update-never"><input id="updateNever" type="checkbox"><span>不再弹出更新公告</span></label>
+      <button class="btn-primary update-ok" id="updateOk" type="button">知道啦</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: not-fruit-modal -->
+<div class="settings-modal not-fruit-modal" id="notFruitModal" hidden role="dialog" aria-modal="true" aria-labelledby="notFruitTitle">
+  <div class="settings-panel not-fruit-panel">
+    <div class="not-fruit-art" aria-hidden="true">🍌❓</div>
+    <h2 class="settings-title" id="notFruitTitle">这个不是水果</h2>
+    <p class="not-fruit-msg" id="notFruitMsg">大模型判断这张照片里的不是水果。换一张水果照片再试试吧。</p>
+    <div class="not-fruit-actions">
+      <button class="btn-primary" id="notFruitRetry" type="button">换一张水果照片</button>
+      <button class="btn-ghost" id="notFruitOk" type="button">知道了</button>
+    </div>
   </div>
 </div>
 
@@ -1588,7 +1707,12 @@ img { max-width: 100%; display: block; }
     var btn = el('button', 'btn-primary auth-btn', '登 录'); btn.type = 'button'; btn.id = 'authGo';
     var msgBox = el('p', 'auth-msg'); msgBox.id = 'authMsg';
     card.appendChild(mail); card.appendChild(pw); card.appendChild(hint); card.appendChild(btn); card.appendChild(msgBox);
+    var closeX = el('button', 'auth-close', '×'); closeX.type = 'button'; closeX.id = 'authClose';
+    closeX.setAttribute('aria-label', '关闭登录窗口');
+    closeX.addEventListener('click', function () { w.hidden = true; });
+    w.appendChild(closeX);
     w.appendChild(card); document.body.appendChild(w); gateEl = w;
+    w.addEventListener('click', function (ev) { if (ev.target === w) w.hidden = true; });
 
     var mode = 'login';
     function setMode(m) {
@@ -1648,6 +1772,17 @@ img { max-width: 100%; display: block; }
   }
 
   var appStarted = false;
+  function ensureAppStarted() {
+    if (appStarted) return false;
+    if (typeof window.__FK_BOOT__ !== 'function') {
+      /* 脚本按顺序加载：若先执行到此处（测试环境或极快 readyState），下一拍再启动。 */
+      window.setTimeout(ensureAppStarted, 0);
+      return false;
+    }
+    appStarted = true;
+    try { window.__FK_BOOT__(); } catch (e) { banner('⚠️ 页面初始化异常：' + e.message); }
+    return true;
+  }
   function enter() {
     return sb('/auth/v1/user', 'GET', null, true).then(function (u) {
       API.user = {
@@ -1659,14 +1794,9 @@ img { max-width: 100%; display: block; }
       return rpcRetry('fk_get_state', {});
     }).then(function (s) {
       if (!s) throw new Error('档案尚未建好，请稍后重试');
-      applyState(s);
       logged = true; API.ready = true;
-      if (!appStarted) {
-        appStarted = true;
-        if (typeof window.__FK_BOOT__ === 'function') {
-          try { window.__FK_BOOT__(); } catch (e) { banner('⚠️ 页面初始化异常：' + e.message); }
-        }
-      } else refreshViews();
+      applyState(s);
+      ensureAppStarted();
       syncChip(); gateHide();
       banner('👋 欢迎，' + (API.user.email || ''));
     });
@@ -1681,7 +1811,7 @@ img { max-width: 100%; display: block; }
     c.appendChild(el('span', 'user-avatar', '🍉'));
     var box = el('span', 'user-meta');
     box.appendChild(el('b', 'user-name', '未登录'));
-    box.appendChild(el('span', 'user-sub', '个人主页 ›'));
+    box.appendChild(el('span', 'user-sub', '点击登录 ›'));
     c.appendChild(box); bar.appendChild(c); chip = c;
     c.addEventListener('click', function () {
       if (!API.ready) { buildGate().hidden = false; return; }
@@ -1693,6 +1823,8 @@ img { max-width: 100%; display: block; }
     var a = chip.querySelector('.user-avatar'), n = chip.querySelector('.user-name');
     if (a) a.textContent = API.user.avatar || '🍉';
     if (n) n.textContent = API.user.nickname || API.user.email;
+    var s = chip.querySelector('.user-sub');
+    if (s) s.textContent = '个人主页 ›';
     var b = document.getElementById('pfBadge');
     if (b) b.textContent = API.user.nickname || String(API.user.email || '').split('@')[0];
   }
@@ -1929,18 +2061,20 @@ img { max-width: 100%; display: block; }
     buildNav();
     if (!URL_BASE || !ANON) {
       buildGate('云服务还没配置。请用编辑器打开 cloud-config.js，填入 Supabase 的 Project URL 与 anon key，保存后刷新本页');
+      ensureAppStarted();
       return;
     }
     var raw = rget(SES_KEY);
-    if (!raw) { buildGate(); return; }
+    if (!raw) { ensureAppStarted(); return; }
     try { session = JSON.parse(raw); } catch (e) { session = null; }
-    if (!session || !session.access_token) { buildGate(); return; }
+    if (!session || !session.access_token) { ensureAppStarted(); return; }
     var expired = Date.now() > (Number(session.expires_at) || 0) - 30000;
     var chain = expired
       ? sb('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: session.refresh_token }, false).then(function (j) { saveSession(j); })
       : Promise.resolve();
     chain.then(enter).catch(function (e) {
       rdel(SES_KEY); session = null;
+      ensureAppStarted();
       buildGate(e && e.message && e.message.indexOf('配置') >= 0 ? e.message : '登录已过期，请重新登录');
     });
   }
@@ -2004,7 +2138,7 @@ window.__FK_BOOT__ = function () {
 
   /* SECTION: state */
   var STORE_KEY = 'fruitkit.state.v1';
-  var DEFAULT_STATE = { cards: 18, cardsTotal: 60, coins: 0 };
+  var DEFAULT_STATE = { cards: 0, cardsTotal: 253, coins: 0 };
   function loadState() {
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
@@ -2018,6 +2152,14 @@ window.__FK_BOOT__ = function () {
     } catch (e) { return { cards: DEFAULT_STATE.cards, cardsTotal: DEFAULT_STATE.cardsTotal, coins: DEFAULT_STATE.coins }; }
   }
   var state = loadState();
+  window.addEventListener('fk:data', function (ev) {
+    if (!window.FK || !window.FK.logged || !window.FK.logged()) return;
+    var k = ev && ev.detail && ev.detail.key;
+    if (k && k !== STORE_KEY) return;
+    var ns = loadState();
+    state.cards = ns.cards; state.cardsTotal = ns.cardsTotal; state.coins = ns.coins;
+    renderHome();
+  });
 
   /* SECTION: balance-seed 将水果币设为指定数额（仅该数额未应用过时写入一次） */
   (function seedBalance() {
@@ -2120,7 +2262,13 @@ window.__FK_BOOT__ = function () {
   Array.prototype.forEach.call(menuBtns, function (btn) {
     btn.addEventListener('click', function () {
       var nav = btn.dataset.nav;
-      if (nav) { go(nav); return; }
+      if (nav) {
+        if (window.FK && window.FK.logged && !window.FK.logged()) {
+          showToast('请登录后使用，点右上角个人主页登录');
+          return;
+        }
+        go(nav); return;
+      }
       var tip = btn.dataset.tip || ((btn.dataset.name || '该模块') + ' 即将开放');
       showToast(tip + '（建设中）');
     });
@@ -2563,8 +2711,12 @@ window.__FK_BOOT__ = function () {
             lastImageSrc = imgEl.src;
             renderResult(p, lastImageSrc);
             setDiag('ok', '识别完成：请求 ' + (lastElapsed / 1000).toFixed(1) + ' 秒，上传约 ' + kb + ' KB，模型返回名称「' + (p.name_cn || '—') + '」、成熟度「' + (p.ripe || '—') + '」。');
-            resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            showToast('识别完成，用时 ' + (lastElapsed / 1000).toFixed(1) + ' 秒');
+            if (window.FruitRecognition && window.FruitRecognition.isNotFruit(p)) {
+              window.FruitRecognition.showNotFruit(p);
+            } else {
+              resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              showToast('识别完成，用时 ' + (lastElapsed / 1000).toFixed(1) + ' 秒');
+            }
           } catch (e2) {
             failVisible('结果已返回但显示失败', e2);
           }
@@ -4865,7 +5017,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     var b = document.getElementById('socBadge');
     var n = (cache.ach && cache.ach.ready) || 0;
     if (b) {
-      b.textContent = n ? n + ' 个待领' : '';
+      b.textContent = n ? String(n) : '';
       b.hidden = !n;
       if (n) b.classList.add('badge-live'); else b.classList.remove('badge-live');
     }
@@ -4923,7 +5075,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   init();
 
   window.FruitSocial = {
-    open: function (which) { if (which) tab = which; go('social'); },
+    open: function (which) { if (!api() || !api().logged()) { showToast('请登录后使用'); return; } if (which) tab = which; go('social'); },
     refresh: function () { load(null); },
     badge: updateBadge
   };
@@ -5341,6 +5493,220 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   };
 })();
 
+/* SECTION: updates-module 更新公告 / 在线人数 / 右上角好友入口 / 非水果提示
+   注入位置：boot 函数内部、music 模块之后、start 之前。 */
+(function () {
+  'use strict';
+
+  var CURRENT_BUILD = 'build 2026-12-17-D';
+  var RELEASES = [{
+    build: CURRENT_BUILD,
+    date: '2026-12-17',
+    badge: '✨ 第 12 轮更新',
+    title: '更顺手、更好玩的果园',
+    lead: '这次更新把常用的入口和提示都放到了更顺手的位置。',
+    items: [
+      ['📣', '<b>更新公告</b>：每次更新都会在登录后自动弹出本次更新内容；不想再看可以勾选「不再弹出」，以后也能在设置里重新开启。'],
+      ['👥', '<b>好友入口搬到右上角</b>：首页中间不再重复显示「果友与排行」按钮，邀请码互关、排行榜、识别记录与变幻卡都还在原来的页面里。'],
+      ['👤', '<b>未登录也能先逛首页</b>：右上角个人主页按钮始终可见，点击即可登录；未登录时点功能按钮会提示「请登录后使用」。'],
+      ['🍎', '<b>不是水果提示</b>：AI 识别后发现照片里不是水果，会弹出「这个不是水果」的提醒。'],
+      ['🟢', '<b>实时在线人数</b>：屏幕左上角显示现在在线人数，约 20 秒自动刷新一次。'],
+      ['🎵', '<b>果园 BGM</b>：保留 3 首原创轻快背景音乐与右上角设置按钮，可以随时切歌、调音量。']
+    ]
+  }];
+  var latest = RELEASES[0];
+  var ANN_KEY = 'fruitkit.updates.v1';
+
+  function loadAnn() {
+    var out = { off: false, seen: '' };
+    try {
+      var raw = window.localStorage.getItem(ANN_KEY);
+      if (!raw) return out;
+      var p = JSON.parse(raw);
+      out.off = !!p.off;
+      out.seen = String(p.seen || '');
+    } catch (e) { }
+    return out;
+  }
+  var ann = loadAnn();
+  function saveAnn() {
+    try { window.localStorage.setItem(ANN_KEY, JSON.stringify(ann)); } catch (e) { }
+  }
+  function isLogged() { return !!(window.FK && window.FK.logged && window.FK.logged()); }
+
+  var updateModal = document.getElementById('updateModal');
+  var updateList = document.getElementById('updateList');
+  var updateBadge = document.getElementById('updateBadge');
+  var updateTitle = document.getElementById('updateTitle');
+  var updateLead = document.getElementById('updateLead');
+  var updateVersion = document.getElementById('updateVersion');
+  var updateNever = document.getElementById('updateNever');
+  var updateOk = document.getElementById('updateOk');
+  var updateClose = document.getElementById('updateClose');
+  var settingsUpdatesToggle = document.getElementById('settingsUpdatesToggle');
+
+  function renderUpdate() {
+    if (updateBadge) updateBadge.textContent = latest.badge;
+    if (updateTitle) updateTitle.textContent = latest.title;
+    if (updateLead) updateLead.textContent = latest.lead;
+    if (updateVersion) updateVersion.textContent = latest.date + ' · ' + latest.build;
+    if (updateList) {
+      updateList.innerHTML = latest.items.map(function (it) {
+        return '<div class="update-item"><span class="ui-ic" aria-hidden="true">' + it[0] + '</span><span>' + it[1] + '</span></div>';
+      }).join('');
+    }
+  }
+  function syncUpdatesToggle() {
+    if (settingsUpdatesToggle) settingsUpdatesToggle.checked = !ann.off;
+  }
+  var annTimer = 0;
+  function maybeShowUpdate(delay) {
+    if (!updateModal) return;
+    if (annTimer) window.clearTimeout(annTimer);
+    annTimer = window.setTimeout(showUpdateIfNeeded, delay == null ? 900 : delay);
+  }
+  function showUpdateIfNeeded() {
+    annTimer = 0;
+    if (!updateModal || !isLogged() || ann.off || ann.seen === CURRENT_BUILD) return;
+    if (!updateModal.hidden) return;
+    var gate = document.getElementById('authGate');
+    if (gate && !gate.hidden) { maybeShowUpdate(900); return; }
+    renderUpdate();
+    if (updateNever) updateNever.checked = false;
+    updateModal.hidden = false;
+  }
+  function dismissUpdate() {
+    if (updateNever && updateNever.checked) ann.off = true;
+    ann.seen = CURRENT_BUILD;
+    saveAnn();
+    if (updateModal) updateModal.hidden = true;
+    syncUpdatesToggle();
+    if (ann.off && typeof showToast === 'function') showToast('已关闭更新公告，可在设置中重新开启');
+  }
+
+  if (updateModal) {
+    renderUpdate();
+    if (updateOk) updateOk.addEventListener('click', dismissUpdate);
+    if (updateClose) updateClose.addEventListener('click', dismissUpdate);
+    updateModal.addEventListener('click', function (ev) { if (ev.target === updateModal) dismissUpdate(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !updateModal.hidden) { ev.preventDefault(); dismissUpdate(); }
+    });
+    window.addEventListener('fk:data', function () { if (isLogged()) maybeShowUpdate(900); });
+    window.addEventListener('hashchange', function () { if (isLogged()) maybeShowUpdate(1400); });
+    maybeShowUpdate(1400);
+  }
+  if (settingsUpdatesToggle) {
+    syncUpdatesToggle();
+    settingsUpdatesToggle.addEventListener('change', function () {
+      var on = settingsUpdatesToggle.checked;
+      var wasOff = ann.off;
+      ann.off = !on;
+      if (on && wasOff) ann.seen = '';
+      saveAnn();
+      if (typeof showToast === 'function') showToast(on ? '🔔 更新公告已开启' : '🔕 已关闭更新公告');
+      if (on) maybeShowUpdate(500);
+    });
+    var gear = document.getElementById('btnSettings');
+    if (gear) gear.addEventListener('click', function () { window.setTimeout(syncUpdatesToggle, 0); });
+  }
+
+  /* ---------- 右上角好友入口 ---------- */
+  var friendsBtn = document.getElementById('btnFriendsTop');
+  if (friendsBtn) friendsBtn.addEventListener('click', function () {
+    if (!isLogged()) { if (typeof showToast === 'function') showToast('请登录后使用'); return; }
+    if (window.FruitSocial && typeof window.FruitSocial.open === 'function') window.FruitSocial.open('friends');
+    else if (typeof go === 'function') go('social');
+  });
+
+  /* ---------- 实时在线人数（20 秒心跳；75 秒内有心跳算在线） ---------- */
+  var PKEY = 'fruitkit.presence.v1';
+  var onlineNow = document.getElementById('onlineNow');
+  var onlinePill = document.getElementById('onlinePill');
+  function makeCid() {
+    try { if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'fk-' + window.crypto.randomUUID(); } catch (e) { }
+    return 'fk-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  }
+  var cid = '';
+  try { cid = window.localStorage.getItem(PKEY) || ''; } catch (e) { }
+  if (!cid) {
+    cid = makeCid();
+    try { window.localStorage.setItem(PKEY, cid); } catch (e) { }
+  }
+  var lastOnline = null;
+  function paintOnline(n) {
+    lastOnline = n;
+    if (onlineNow) onlineNow.textContent = String(n);
+    if (onlinePill) onlinePill.classList.remove('is-offline');
+  }
+  function onlineFailed() {
+    if (onlinePill) onlinePill.classList.add('is-offline');
+    if (onlineNow && lastOnline == null) onlineNow.textContent = '—';
+  }
+  function beatOnline() {
+    try {
+      if (!window.FK || typeof window.FK.rpc !== 'function') return;
+      window.FK.rpc('fk_online_beat', { p_cid: cid }).then(function (n) {
+        n = Number(n);
+        if (isFinite(n) && n >= 0) paintOnline(n); else onlineFailed();
+      }).catch(onlineFailed);
+    } catch (e) { onlineFailed(); }
+  }
+  beatOnline();
+  window.setInterval(beatOnline, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) beatOnline(); });
+
+  /* ---------- AI 判断不是水果时的提示 ---------- */
+  var notFruitModal = document.getElementById('notFruitModal');
+  var notFruitMsg = document.getElementById('notFruitMsg');
+  var notFruitRetry = document.getElementById('notFruitRetry');
+  var notFruitOk = document.getElementById('notFruitOk');
+  function isNotFruit(p) {
+    if (!p) return false;
+    var n = String(p.name_cn || '').trim();
+    var c = String(p.category || '').trim();
+    if (!n) return true;
+    if (/无法确定|无法辨认|无法识别|未识别|不是水果|非水果|不认识|未知/.test(n)) return true;
+    if (c && c.indexOf('水果') < 0) return true;
+    return false;
+  }
+  function showNotFruit(p) {
+    if (!notFruitModal) return;
+    var n = String((p && p.name_cn) || '').trim();
+    var c = String((p && p.category) || '').trim();
+    var msg;
+    if (!n || /无法确定|无法辨认|未识别|未知/.test(n)) {
+      msg = '大模型没能从这张照片里认出水果。换一张清晰的水果照片再试试吧。';
+    } else if (c && c !== '水果') {
+      msg = '大模型觉得它更像是「' + n + '」（' + c + '），不是水果。换一张水果照片再试试吧。';
+    } else {
+      msg = '大模型判断这张照片里的不是水果。换一张水果照片再试试吧。';
+    }
+    if (notFruitMsg) notFruitMsg.textContent = msg;
+    notFruitModal.hidden = false;
+    if (typeof showToast === 'function') showToast('这个不是水果');
+  }
+  function hideNotFruit() { if (notFruitModal) notFruitModal.hidden = true; }
+  if (notFruitModal) {
+    notFruitModal.addEventListener('click', function (ev) { if (ev.target === notFruitModal) hideNotFruit(); });
+    if (notFruitOk) notFruitOk.addEventListener('click', hideNotFruit);
+    if (notFruitRetry) notFruitRetry.addEventListener('click', function () {
+      hideNotFruit();
+      var again = document.getElementById('btnRescan');
+      if (again) again.click();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !notFruitModal.hidden) { ev.preventDefault(); hideNotFruit(); }
+    });
+  }
+
+  window.FruitRecognition = { isNotFruit: isNotFruit, showNotFruit: showNotFruit };
+  window.FruitUpdates = {
+    current: CURRENT_BUILD, latest: latest, prefs: ann,
+    maybeShow: maybeShowUpdate, dismiss: dismissUpdate,
+    beatOnline: beatOnline, isNotFruit: isNotFruit, showNotFruit: showNotFruit
+  };
+})();
   /* SECTION: start */
   syncStatus();
   showView(currentRoute());
