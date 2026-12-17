@@ -993,6 +993,41 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   .online-dot { animation: none; }
 }
+/* ---------- 第 13 轮：切水果性能三档 ---------- */
+body.fk-games-view .decor { display: none !important; }
+.perf-section { padding-bottom: 2px; }
+.perf-options {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px;
+}
+.perf-opt {
+  appearance: none; -webkit-appearance: none; margin: 0; padding: 9px 5px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+  border: 2px solid rgba(210,160,90,.22); border-radius: 14px;
+  background: rgba(255,255,255,.66); color: #6b4520; font: inherit; text-align: center;
+  cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.perf-opt:hover { background: #fff8ed; }
+.perf-opt:active { transform: scale(.97); }
+.perf-opt:focus-visible { outline: 3px solid rgba(255,148,60,.45); outline-offset: 2px; }
+.perf-opt.on {
+  border-color: #ff9c42; color: #532d0c;
+  background: linear-gradient(180deg, #fff9e9, #ffefd5);
+  box-shadow: 0 4px 12px rgba(230,130,30,.16);
+}
+.perf-opt-ic { font-size: 20px; line-height: 1.15; }
+.perf-opt b { font-size: 14px; font-weight: 900; line-height: 1.3; }
+.perf-opt small { font-size: 9.5px; line-height: 1.45; color: #9c7a55; }
+.perf-opt.on small { color: #94612e; }
+.perf-rec {
+  display: inline-block; margin-left: 2px; padding: 1px 4px; border-radius: 6px;
+  background: #ffb14b; color: #532d0c; font-size: 8.5px; font-weight: 900; vertical-align: 1px;
+}
+.perf-note { margin: 8px 2px 0; font-size: 10.5px; line-height: 1.55; color: #997a58; }
+@media (max-width: 360px) {
+  .perf-options { gap: 5px; }
+  .perf-opt { padding: 8px 3px 7px; }
+  .perf-opt small { font-size: 9px; }
+}
 </style>
 </head>
 <body>
@@ -1041,7 +1076,7 @@ img { max-width: 100%; display: block; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-D</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-E</b></span>
   </section>
 
   <nav class="menu">
@@ -1114,7 +1149,7 @@ img { max-width: 100%; display: block; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-D</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-E</span></p>
     </span>
   </header>
 
@@ -1496,6 +1531,25 @@ img { max-width: 100%; display: block; }
         <span class="set-body"><b>切水果音效</b><small>切开水果、连击与倒计时提示音</small></span>
         <label class="set-switch"><input id="settingsSfxToggle" type="checkbox" checked><span class="set-slider"></span></label>
       </div>
+    </section>
+
+    <section class="settings-section perf-section">
+      <div class="set-row">
+        <span class="set-icon" aria-hidden="true">⚡</span>
+        <span class="set-body"><b>切水果性能表现</b><small>画面质量和流畅度，修改后下一局生效</small></span>
+      </div>
+      <div class="perf-options" id="settingsPerf" role="radiogroup" aria-label="切水果性能表现">
+        <button class="perf-opt" type="button" role="radio" aria-checked="false" data-perf="smooth">
+          <span class="perf-opt-ic" aria-hidden="true">🪶</span><b>流畅</b><small>省电防卡 · 低分辨率<br>少粒子 · 无光晕</small>
+        </button>
+        <button class="perf-opt" type="button" role="radio" aria-checked="false" data-perf="standard">
+          <span class="perf-opt-ic" aria-hidden="true">⚖️</span><b>标准<span class="perf-rec">推荐</span></b><small>清晰画面<br>流畅度平衡</small>
+        </button>
+        <button class="perf-opt" type="button" role="radio" aria-checked="false" data-perf="ultra">
+          <span class="perf-opt-ic" aria-hidden="true">💎</span><b>极致</b><small>800×1000 高清<br>满粒子效果</small>
+        </button>
+      </div>
+      <p class="perf-note" id="settingsPerfNote">当前：标准 · 清晰与流畅平衡 · 修改后下一局切水果生效</p>
     </section>
 
     <section class="settings-section">
@@ -3403,6 +3457,52 @@ window.__FK_BOOT__ = function () {
 
   var LW = 800, LH = 1000;
   var GRAV = 1500;
+
+  /* PERF：切水果三档性能表现。smooth 最省、standard 平衡、ultra 保留 800×1000 高清。 */
+  var PERF_KEY = 'fruitkit.games.perf.v1';
+  var PERF_MODES = {
+    smooth:   { label: '流畅', scale: 1,    maxW: 520, particles: 0.42, glow: false, slashGradient: false, bladeMax: 9,  shake: 0.5 },
+    standard: { label: '标准', scale: 1.5,  maxW: 720, particles: 0.72, glow: true,  slashGradient: true,  bladeMax: 12, shake: 1 },
+    ultra:    { label: '极致', scale: 2.25, maxW: 800, particles: 1,    glow: true,  slashGradient: true,  bladeMax: 14, shake: 1 }
+  };
+  var perfMode = 'standard';
+  try { var savedPerf = window.localStorage.getItem(PERF_KEY); if (PERF_MODES[savedPerf]) perfMode = savedPerf; } catch (e) { }
+  function perfConf() { return PERF_MODES[perfMode] || PERF_MODES.standard; }
+  function fitCanvas() {
+    var cw = Number(canvas.clientWidth) || 0;
+    if (!cw) cw = Number(stage.clientWidth) || 0;
+    if (!cw) cw = 354;
+    var cfg = perfConf();
+    var w;
+    if (perfMode === 'ultra') w = 800;
+    else {
+      w = Math.round(cw * cfg.scale);
+      if (w > cfg.maxW) w = cfg.maxW;
+      if (w < 280) w = 280;
+    }
+    var h = Math.round(w * LH / LW);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    try { g.setTransform(w / LW, 0, 0, h / LH, 0, 0); } catch (e) { }
+    if (canvas.setAttribute) canvas.setAttribute('data-perf', perfMode);
+    return { w: w, h: h, mode: perfMode };
+  }
+  function setPerfMode(mode) {
+    if (!PERF_MODES[mode]) return perfMode;
+    perfMode = mode;
+    try { window.localStorage.setItem(PERF_KEY, perfMode); } catch (e) { }
+    fitCanvas();
+    try { if (document.documentElement && document.documentElement.setAttribute) document.documentElement.setAttribute('data-game-perf', perfMode); } catch (e) { }
+    return perfMode;
+  }
+  window.FruitPerf = {
+    modes: ['smooth', 'standard', 'ultra'],
+    labels: { smooth: '流畅', standard: '标准', ultra: '极致' },
+    get: function () { return perfMode; },
+    set: setPerfMode,
+    config: function () { return perfConf(); },
+    fit: fitCanvas
+  };
+  try { if (document.documentElement && document.documentElement.setAttribute) document.documentElement.setAttribute('data-game-perf', perfMode); } catch (e) { }
   // 每种水果带汁液配色，切开时飞溅
   var FRUITS = [
     { e: '🍉', juice: '#ff4d5e', rind: '#1f7a35' },
@@ -3523,6 +3623,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   }
 
   function juiceSpray(x, y, color, n, power) {
+    n = Math.max(1, Math.round(n * perfConf().particles));
     for (var i = 0; i < n; i++) {
       var a = rnd(0, 6.283), sp = rnd(0.25, 1) * power;
       particles.push({
@@ -3534,6 +3635,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   }
 
   function glyphBurst(x, y, emoji, n) {
+    n = Math.max(1, Math.round(n * perfConf().particles));
     for (var i = 0; i < n; i++) {
       var a = rnd(0, 6.283), sp = rnd(120, 420);
       particles.push({
@@ -3856,6 +3958,54 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     items = items.filter(function (o) { return o.alive; });
   }
 
+
+  /* 性能：Emoji 预渲染成 160×160 离屏图片，之后每帧 drawImage；光晕用缓存 sprite，不再用 shadowBlur。 */
+  var emojiSpriteCache = {};
+  function getEmojiSprite(emoji) {
+    var key = String(emoji);
+    if (emojiSpriteCache[key]) return emojiSpriteCache[key];
+    try {
+      var c = document.createElement('canvas');
+      c.width = 160; c.height = 160;
+      var x = c.getContext('2d');
+      if (!x) return null;
+      x.font = '150px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(emoji, 80, 84);
+      emojiSpriteCache[key] = c;
+      return c;
+    } catch (e) { return null; }
+  }
+  function drawEmoji(emoji, r) {
+    var sp = getEmojiSprite(emoji);
+    if (sp && g.drawImage) { g.drawImage(sp, -r, -r, r * 2, r * 2); return; }
+    g.font = (r * 2) + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emoji, 0, 0);
+  }
+  var glowSpriteCache = {};
+  function getGlowSprite(kind, rgb) {
+    if (glowSpriteCache[kind]) return glowSpriteCache[kind];
+    try {
+      var c = document.createElement('canvas'); c.width = 128; c.height = 128;
+      var x = c.getContext('2d'); if (!x) return null;
+      var grd = x.createRadialGradient ? x.createRadialGradient(64, 64, 0, 64, 64, 64) : null;
+      if (grd && grd.addColorStop) {
+        grd.addColorStop(0, 'rgba(' + rgb + ',.82)');
+        grd.addColorStop(0.35, 'rgba(' + rgb + ',.38)');
+        grd.addColorStop(1, 'rgba(' + rgb + ',0)');
+        x.fillStyle = grd; x.fillRect(0, 0, 128, 128);
+      }
+      glowSpriteCache[kind] = c;
+      return c;
+    } catch (e) { return null; }
+  }
+  function drawItemGlow(kind, rgb, r) {
+    var sp = getGlowSprite(kind, rgb);
+    if (!sp || !g.drawImage) return;
+    var size = r * 4.5;
+    g.globalAlpha = 0.92;
+    g.drawImage(sp, -size / 2, -size / 2, size, size);
+    g.globalAlpha = 1;
+  }
+
   function drawHalf(hp) {
     g.save();
     g.globalAlpha = Math.max(0, Math.min(1, hp.alpha));
@@ -3867,9 +4017,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     else g.rect(-hp.r * 2, 0, hp.r * 4, hp.r * 2);
     g.clip();
     g.rotate(-(hp.cutAng + hp.spin) + hp.face);
-    g.font = (hp.r * 2) + 'px serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(hp.emoji, 0, 0);
+    drawEmoji(hp.emoji, hp.r);
     g.restore();
     // 切面亮边
     g.save();
@@ -3887,7 +4035,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   function draw() {
     g.clearRect(0, 0, LW, LH);
     var ox = 0, oy = 0;
-    if (shakeT > 0) { ox = rnd(-8, 8) * shakeT * 3; oy = rnd(-8, 8) * shakeT * 3; }
+    var shAmp = perfConf().shake; if (shakeT > 0) { ox = rnd(-8, 8) * shakeT * 3 * shAmp; oy = rnd(-8, 8) * shakeT * 3 * shAmp; }
     g.save();
     g.translate(ox, oy);
 
@@ -3898,14 +4046,14 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       g.save();
       g.translate(it.x, it.y);
       g.rotate(it.rot);
-      if (it.diamond) { g.shadowColor = 'rgba(150,220,255,1)'; g.shadowBlur = 34; }
-      else if (it.star) { g.shadowColor = 'rgba(255,200,60,.95)'; g.shadowBlur = 28; }
-      else if (it.bomb) { g.shadowColor = 'rgba(255,60,40,.75)'; g.shadowBlur = 20; }
-      else if (it.heart) { g.shadowColor = 'rgba(255,120,160,.95)'; g.shadowBlur = 26; }
-      else if (it.gold) { g.shadowColor = 'rgba(255,196,40,.98)'; g.shadowBlur = 30; }
-      g.font = (it.r * 2) + 'px serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(it.emoji, 0, 0);
+      if (perfConf().glow) {
+        if (it.diamond) drawItemGlow('diamond', '150,220,255', it.r);
+        else if (it.star) drawItemGlow('star', '255,200,60', it.r);
+        else if (it.bomb) drawItemGlow('bomb', '255,60,40', it.r);
+        else if (it.heart) drawItemGlow('heart', '255,120,160', it.r);
+        else if (it.gold) drawItemGlow('gold', '255,196,40', it.r);
+      }
+      drawEmoji(it.emoji, it.r);
       if (it.gold && !it.star) {
         g.rotate(-it.rot);
         g.strokeStyle = 'rgba(255,205,60,.9)';
@@ -3939,7 +4087,6 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       g.moveTo(bo.x + Math.sin(bo.seed) * 20, 0);
       for (var sg = 1; sg <= 6; sg++) g.lineTo(bo.x + Math.sin(bo.seed + sg * 2.1) * (24 - sg * 3), bo.y * sg / 6);
       g.stroke();
-      g.shadowColor = 'rgba(150,200,255,.9)'; g.shadowBlur = 18;
       g.font = '34px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('⚡', bo.x, bo.y);
       g.restore();
@@ -3958,7 +4105,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
         g.arc(sl.x, sl.y, sl.r0 + (1 - t) * (sl.r1 - sl.r0), 0, 6.283);
         g.stroke();
       } else {
-        var lg = g.createLinearGradient ? g.createLinearGradient(sl.x1, sl.y1, sl.x2, sl.y2) : null;
+        var lg = perfConf().slashGradient && g.createLinearGradient ? g.createLinearGradient(sl.x1, sl.y1, sl.x2, sl.y2) : null;
         if (lg) {
           lg.addColorStop(0, 'rgba(255,255,255,0)');
           lg.addColorStop(0.5, 'rgba(255,255,255,' + (0.35 + t * 0.6) + ')');
@@ -3978,9 +4125,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       var qa = Math.max(0, Math.min(1, q.life / (q.max || 0.8)));
       g.globalAlpha = qa;
       if (q.kind === 'glyph') {
-        g.font = (q.r * 2.2) + 'px serif';
-        g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(q.emoji, q.x, q.y);
+        g.save(); g.translate(q.x, q.y); drawEmoji(q.emoji, q.r * 1.1); g.restore();
       } else {
         g.fillStyle = q.color || '#fff';
         g.beginPath();
@@ -4037,11 +4182,11 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 
   function loop(ts) {
     if (!sliceRunning) return;
+    if (paused || over) { sliceHandle = null; return; }
     sliceHandle = window.requestAnimationFrame(loop);
     if (!lastTs) lastTs = ts;
     var dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
-    if (paused || over) { draw(); return; }
     elapsed += dt * 1000;
     if (flashT > 0) { flashT -= dt; if (elFlash) elFlash.classList.add('on'); }
     else if (elFlash) elFlash.classList.remove('on');
@@ -4068,7 +4213,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     // 指针瞬移（刚进入画面、跨屏跳变）不起刀，避免隔空横扫误切
     if (prev && Math.hypot(p.x - prev.x, p.y - prev.y) > BEST_JUMP) blade = [p];
     else blade.push(p);
-    if (blade.length > 14) blade.shift();
+    if (blade.length > perfConf().bladeMax) blade.shift();
   }
 
   stage.addEventListener('pointerdown', function (ev) {
@@ -4098,6 +4243,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   }
 
   function startSlice() {
+    fitCanvas();
     resetRun();
     started = true; sliceRunning = true; lastTs = 0;
     setPlayingCls(true);
@@ -4137,7 +4283,14 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     var k = String(ev.key || '').toLowerCase();
     if (k === 'm') { toggleMute(); return; }
     if (!started || over) return;
-    if (k === 'p') { paused = !paused; showToast(paused ? '已暂停' : '继续'); }
+    if (k === 'p') {
+      paused = !paused; showToast(paused ? '已暂停' : '继续');
+      if (!paused && started && !over && sliceRunning) {
+        lastTs = 0; drawing = false;
+        if (sliceHandle) window.cancelAnimationFrame(sliceHandle);
+        sliceHandle = window.requestAnimationFrame(loop);
+      }
+    }
     else if (k === 'r') startSlice();
     else if (k === ' ') { if (!started) startSlice(); }
   });
@@ -4172,6 +4325,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 
   // 进入切水果视图：若上一局已结束，则收掉结算屏、回到开始封面
   window.gamesResumeHint = function () {
+    fitCanvas();
     paintCoinChip();
     /* 从升级页返回：本局未结束则继续 */
     if (started && !over && !sliceRunning) {
@@ -4187,6 +4341,25 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     }
     refreshChips();
   };
+
+
+  window.addEventListener('resize', function () {
+    var vg = document.getElementById('view-games');
+    if (vg && !vg.classList.contains('is-hidden')) fitCanvas();
+  });
+  var _perfBaseShowView = showView;
+  showView = function (name) {
+    _perfBaseShowView(name);
+    try { document.body.classList.toggle('fk-games-view', name === 'games'); } catch (e) { }
+    if (name === 'games') fitCanvas();
+  };
+  /* 预热 Emoji 精灵，避免第一次切开/出特效时临时创建离屏 Canvas */
+  try {
+    var _warm = ['💣', '⭐', '💥', '🛡️'];
+    FRUITS.forEach(function (f) { _warm.push(f.e); });
+    _warm.forEach(function (e) { getEmojiSprite(e); });
+  } catch (e) { }
+  fitCanvas();
 
   refreshChips();
 })();
@@ -5498,9 +5671,21 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 (function () {
   'use strict';
 
-  var CURRENT_BUILD = 'build 2026-12-17-D';
+  var CURRENT_BUILD = 'build 2026-12-17-E';
   var RELEASES = [{
     build: CURRENT_BUILD,
+    date: '2026-12-17',
+    badge: '✨ 第 13 轮更新',
+    title: '切水果更流畅了',
+    lead: '这一轮给切水果做了专门的性能优化，并在设置里加入三档画质，手机也能选最适合自己的流畅度。',
+    items: [
+      ['⚡', '<b>切水果专享优化</b>：Canvas 分辨率随屏幕自适应，水果 Emoji 改为预渲染图片，减少每帧发光与粒子计算，滑动切水果更顺。'],
+      ['🎚️', '<b>设置新增「切水果性能表现」</b>：流畅 / 标准 / 极致三档；流畅档优先不卡顿，极致档保留 800×1000 高清与满粒子效果，选择会自动记住。'],
+      ['⏸️', '<b>暂停不再空转</b>：暂停或结束时机不再重复重绘 Canvas，省电也省性能。'],
+      ['🎨', '<b>游戏时隐藏背景装饰</b>：切水果时自动暂停飘落装饰动画，把手机性能留给游戏画面。']
+    ]
+  }, {
+    build: 'build 2026-12-17-D',
     date: '2026-12-17',
     badge: '✨ 第 12 轮更新',
     title: '更顺手、更好玩的果园',
@@ -5706,6 +5891,44 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     maybeShow: maybeShowUpdate, dismiss: dismissUpdate,
     beatOnline: beatOnline, isNotFruit: isNotFruit, showNotFruit: showNotFruit
   };
+})();
+/* SECTION: perf-ui 设置里的切水果性能表现三档：流畅 / 标准 / 极致
+   注入位置：boot 函数内部、updates 模块之后、start 之前。 */
+(function () {
+  'use strict';
+  var box = document.getElementById('settingsPerf');
+  if (!box) return;
+  var opts = Array.prototype.slice.call(box.querySelectorAll('.perf-opt'));
+  var note = document.getElementById('settingsPerfNote');
+  var LABELS = { smooth: '流畅', standard: '标准', ultra: '极致' };
+  function current() {
+    if (window.FruitPerf && typeof window.FruitPerf.get === 'function') return window.FruitPerf.get();
+    return 'standard';
+  }
+  function sync(mode) {
+    if (!mode) mode = current();
+    opts.forEach(function (b) {
+      var on = b.getAttribute('data-perf') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (note) {
+      var extra = mode === 'smooth' ? '优先不卡顿' : (mode === 'standard' ? '清晰与流畅平衡' : '高清与满特效');
+      note.textContent = '当前：' + (LABELS[mode] || '标准') + ' · ' + extra + ' · 修改后下一局切水果生效';
+    }
+  }
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-perf');
+      if (window.FruitPerf && typeof window.FruitPerf.set === 'function') window.FruitPerf.set(mode);
+      sync(mode);
+      if (typeof showToast === 'function') showToast('切水果性能：' + (LABELS[mode] || mode));
+    });
+  });
+  var gear = document.getElementById('btnSettings');
+  if (gear) gear.addEventListener('click', function () { window.setTimeout(function () { sync(current()); }, 0); });
+  sync(current());
+  window.FruitPerfUI = { sync: sync, current: current };
 })();
   /* SECTION: start */
   syncStatus();
