@@ -809,6 +809,113 @@ img { max-width: 100%; display: block; }
 @keyframes achFabPulse { 0%, 100% { box-shadow: 0 8px 24px rgba(190, 100, 25, .4), 0 0 0 0 rgba(255, 165, 70, .45); } 50% { box-shadow: 0 8px 24px rgba(190, 100, 25, .46), 0 0 0 8px rgba(255, 165, 70, 0); } }
 @media (max-width: 360px) { .ach-fab { padding: 9px 11px 9px 9px; gap: 4px; } .ach-fab .af-tx { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .ach-fab.has-ready { animation: none; } .ach-fab { transition: none; } }
+/* ---------- 背景音乐 · 右上角设置按钮 ---------- */
+.statusbar .user-chip { margin-left: auto; }
+.settings-btn {
+  position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+  border: 2px solid rgba(255,255,255,.95); border-radius: 50%;
+  background: rgba(255,255,255,.86); box-shadow: 0 4px 14px rgba(214,128,40,.16);
+  font: inherit; font-size: 21px; line-height: 1; color: #6b3c14; cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.settings-btn:hover { transform: rotate(18deg); background: #fff8e8; box-shadow: 0 6px 18px rgba(214,128,40,.22); }
+.settings-btn:active { transform: scale(.93); }
+.settings-btn:focus-visible { outline: 3px solid rgba(255,150,60,.55); outline-offset: 2px; }
+.settings-btn .music-dot {
+  position: absolute; right: 2px; bottom: 2px; width: 11px; height: 11px; border-radius: 50%;
+  background: #c6b59c; border: 2px solid #fffaf0; box-shadow: 0 1px 3px rgba(100,70,30,.2);
+  transition: background .2s ease, transform .2s ease;
+}
+.settings-btn.is-playing .music-dot { background: #39b867; transform: scale(1.1); }
+.settings-btn.is-playing { box-shadow: 0 4px 14px rgba(214,128,40,.18), 0 0 0 3px rgba(80,200,120,.13); }
+
+/* ---------- 设置面板 ---------- */
+.fk-settings-open, .fk-settings-open body { overflow: hidden; }
+.settings-modal {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(62,34,12,.48); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.settings-panel {
+  width: 100%; max-width: 430px; max-height: calc(100vh - 30px); max-height: calc(100dvh - 30px); overflow: auto;
+  padding: 18px 16px 14px; border-radius: 28px; border: 2px solid rgba(255,255,255,.92);
+  background: linear-gradient(155deg, #fffaf0 0%, #fff4e4 50%, #f4ffe9 100%);
+  box-shadow: 0 26px 70px rgba(69,35,8,.38); animation: settingsIn .24s ease both;
+  scrollbar-width: thin;
+}
+@keyframes settingsIn {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.settings-head { display: flex; align-items: flex-start; gap: 10px; padding: 2px 4px 0; }
+.settings-head-main { flex: 1; min-width: 0; }
+.settings-kicker { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: #b47633; }
+.settings-title { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 900; color: #5b3312; }
+.settings-sub { margin: 5px 0 0; font-size: 11.5px; line-height: 1.6; color: #9a7a55; }
+.settings-x {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: none; border-radius: 50%;
+  background: rgba(255,255,255,.8); color: #8a6239; font-size: 22px; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(160,110,50,.12);
+}
+.settings-x:active { transform: scale(.93); }
+.settings-section {
+  margin-top: 12px; padding: 11px 11px 12px; border-radius: 19px;
+  background: rgba(255,255,255,.68); border: 1px solid rgba(205,155,85,.17); box-shadow: 0 4px 14px rgba(190,130,55,.06);
+}
+.set-row { display: flex; align-items: center; gap: 10px; }
+.set-icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; font-size: 19px; background: linear-gradient(145deg,#fff3c5,#ffe0a0); box-shadow: inset 0 -2px 0 rgba(180,110,30,.08); }
+.set-row.sfx .set-icon { background: linear-gradient(145deg,#e8f9d7,#c6efab); }
+.set-body { flex: 1; min-width: 0; }
+.set-body b { display: block; font-size: 14px; font-weight: 900; color: #573313; line-height: 1.35; }
+.set-body small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.55; color: #9b7a54; }
+.set-switch { position: relative; flex: none; display: inline-block; width: 49px; height: 28px; cursor: pointer; }
+.set-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.set-switch .set-slider { position: absolute; inset: 0; border-radius: 999px; background: #e7d7be; box-shadow: inset 0 1px 3px rgba(110,75,30,.18); transition: background .2s ease; }
+.set-switch .set-slider::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(120,80,30,.26); transition: transform .2s ease; }
+.set-switch input:checked + .set-slider { background: linear-gradient(135deg,#ffbf45,#ff8e3c); }
+.set-switch input:checked + .set-slider::after { transform: translateX(21px); }
+.set-switch input:focus-visible + .set-slider { outline: 3px solid rgba(255,150,60,.45); outline-offset: 2px; }
+.settings-tracks { display: grid; gap: 7px; margin-top: 10px; }
+.set-track {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px 8px 8px; border-radius: 14px;
+  border: 1.5px solid rgba(190,140,80,.15); background: #fffdf8; color: #5d3b19; font: inherit; text-align: left;
+  cursor: pointer; transition: border-color .16s ease, transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.set-track:hover { border-color: #ffc373; transform: translateY(-1px); }
+.set-track:active { transform: scale(.985); }
+.set-track.on { border-color: #ffb04d; background: linear-gradient(135deg,#fff1cb,#ffe3af); box-shadow: 0 4px 12px rgba(220,140,50,.17); }
+.set-track-art { flex: none; width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,.8); font-size: 20px; }
+.set-track-meta { flex: 1; min-width: 0; }
+.set-track-name { display: block; font-size: 13.5px; font-weight: 900; color: #573313; line-height: 1.35; }
+.set-track-mood { display: block; margin-top: 2px; font-size: 10.5px; color: #9b7b55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set-track-state { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #a8865e; white-space: nowrap; }
+.set-track.on .set-track-state { color: #b55b15; }
+.set-eq { display: none; align-items: flex-end; gap: 2px; height: 13px; }
+.set-eq i { display: block; width: 2.5px; height: 5px; border-radius: 2px; background: #e07a25; animation: setEq .8s ease-in-out infinite alternate; }
+.set-eq i:nth-child(2) { height: 10px; animation-delay: -.25s; }
+.set-eq i:nth-child(3) { height: 7px; animation-delay: -.5s; }
+.set-track.playing .set-eq { display: inline-flex; }
+@keyframes setEq { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+.settings-volume { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 7px 10px; border-radius: 13px; background: rgba(255,255,255,.65); border: 1px solid rgba(190,140,80,.12); }
+.settings-volume > span:first-child { font-size: 15px; line-height: 1; }
+.settings-volume input[type="range"] { flex: 1; min-width: 0; height: 24px; accent-color: #ff933e; cursor: pointer; }
+.settings-volume output { flex: none; min-width: 36px; text-align: right; font-size: 11.5px; font-weight: 800; color: #96704a; font-variant-numeric: tabular-nums; }
+.settings-now { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #8d6d48; line-height: 1.5; }
+.settings-now::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #c1ad90; }
+.settings-now.is-playing::before { background: #35b565; box-shadow: 0 0 0 3px rgba(53,181,101,.13); }
+.settings-tip { margin: 11px 4px 0; text-align: center; font-size: 10.5px; line-height: 1.65; color: #a88b69; }
+.settings-shortcuts { margin: 9px 4px 0; font-size: 10.5px; line-height: 1.65; color: #a88b69; text-align: center; }
+@media (max-width: 520px) {
+  .settings-modal { align-items: flex-end; padding: 12px 10px max(12px, env(safe-area-inset-bottom, 0px)); }
+  .settings-panel { max-height: 88vh; max-height: 88dvh; border-radius: 26px; padding: 16px 13px 12px; }
+  .settings-head { padding-left: 5px; }
+  .settings-title { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-panel { animation: none; }
+  .set-eq i { animation: none; }
+  .settings-btn, .set-track, .set-switch .set-slider, .set-switch .set-slider::after { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -833,7 +940,10 @@ img { max-width: 100%; display: block; }
       </span>
     </div>
     <span class="spacer"></span>
-    <div class="avatar" title="我的果园">👑</div>
+    <button class="settings-btn" id="btnSettings" type="button" aria-label="打开设置" title="设置">
+      <span aria-hidden="true">⚙️</span>
+      <span class="music-dot" aria-hidden="true"></span>
+    </button>
   </header>
 
   <section class="hero">
@@ -841,7 +951,7 @@ img { max-width: 100%; display: block; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-16-N</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-B</b></span>
   </section>
 
   <nav class="menu">
@@ -924,7 +1034,7 @@ img { max-width: 100%; display: block; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-16-N</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-B</span></p>
     </span>
   </header>
 
@@ -1272,6 +1382,45 @@ img { max-width: 100%; display: block; }
   <span class="af-tx">成就</span>
   <span class="af-badge" id="achFabBadge" hidden></span>
 </button>
+
+<!-- SECTION: settings-modal -->
+<div class="settings-modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings-panel">
+    <div class="settings-head">
+      <div class="settings-head-main">
+        <span class="settings-kicker">🍉 果园控制台</span>
+        <h2 class="settings-title" id="settingsTitle">设置</h2>
+        <p class="settings-sub">调一杯适合今天的果园背景音乐，轻松认水果、开心切水果。</p>
+      </div>
+      <button class="settings-x" id="settingsClose" type="button" aria-label="关闭设置">×</button>
+    </div>
+
+    <section class="settings-section">
+      <div class="set-row">
+        <span class="set-icon" aria-hidden="true">🎵</span>
+        <span class="set-body"><b>背景音乐</b><small>轻松欢快的原创小曲，陪你认水果、抽卡与切水果</small></span>
+        <label class="set-switch"><input id="settingsMusicToggle" type="checkbox"><span class="set-slider"></span></label>
+      </div>
+      <div class="settings-tracks" id="settingsTracks"></div>
+      <div class="settings-volume">
+        <span aria-hidden="true">🔉</span>
+        <input id="settingsVolume" type="range" min="0" max="100" step="1" value="35" aria-label="背景音乐音量">
+        <output id="settingsVolumeVal">35%</output>
+      </div>
+      <p class="settings-now" id="settingsNowPlaying" aria-live="polite">已开启 · 轻触页面任意处即可开始播放</p>
+    </section>
+
+    <section class="settings-section">
+      <div class="set-row sfx">
+        <span class="set-icon" aria-hidden="true">🍉</span>
+        <span class="set-body"><b>切水果音效</b><small>切开水果、连击与倒计时提示音</small></span>
+        <label class="set-switch"><input id="settingsSfxToggle" type="checkbox" checked><span class="set-slider"></span></label>
+      </div>
+    </section>
+
+    <p class="settings-tip">🎼 音乐为水果大王原创 · 程序合成 · 设置自动保存在本机</p>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3129,6 +3278,7 @@ window.__FK_BOOT__ = function () {
 var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [], floats = [];
   var score = 0, lives = 3, combo = 0, lastCut = -9999, elapsed = 0, spawnT = 0;
   var rainUntil = 0, rainGold = false, started = false, over = false, muted = false, paused = false, banked = 0;
+  try { muted = window.localStorage.getItem('fruitkit.sfx.muted.v1') === '1'; } catch (e) {}
   var flashT = 0, shakeT = 0, lastTs = 0, drawing = false, mouseCut = false;
   var BEST_JUMP = 240;   // 指针瞬移超过该距离视为重新起刀，避免隔空横扫误切
 
@@ -3811,12 +3961,21 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   if (btnAgain) btnAgain.addEventListener('click', startSlice);
 
   var btnSound = document.getElementById('scSound');
-  function toggleMute() {
-    muted = !muted;
+  function setMuted(v) {
+    muted = !!v;
+    try { window.localStorage.setItem('fruitkit.sfx.muted.v1', muted ? '1' : '0'); } catch (e) {}
     if (btnSound) btnSound.textContent = muted ? '🔇' : '🔊';
+    return muted;
+  }
+  function toggleMute() {
+    setMuted(!muted);
     showToast(muted ? '音效已关闭' : '音效已开启');
   }
-  if (btnSound) btnSound.addEventListener('click', toggleMute);
+  if (btnSound) {
+    btnSound.textContent = muted ? '🔇' : '🔊';
+    btnSound.addEventListener('click', toggleMute);
+  }
+  window.FruitSlice = { isMuted: function () { return muted; }, setMuted: setMuted, toggleMute: toggleMute };
 
   window.addEventListener('keydown', function (ev) {
     if (!sliceRunning) return;
@@ -4938,7 +5097,251 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     lastModel: function () { return lastModel; }
   };
 })();
-    /* SECTION: start */
+  /* SECTION: music-module 背景音乐 / 右上角设置
+   - 3 首程序合成的原创轻快 BGM（music/*.mp3）
+   - 自动播放失败时不报错：任意一次点击/按键后开始播放（浏览器自动播放策略）
+   - 音量、当前曲目、开关、切水果音效开关都保存在本机 */
+(function () {
+  'use strict';
+
+  var TRACKS = [
+    { id: 'bgm-sunny-orchard', title: '晨光果园', mood: '晴朗木琴 · 104 BPM', icon: '🍊', file: 'bgm-sunny-orchard.mp3' },
+    { id: 'bgm-lemon-soda', title: '柠檬汽水', mood: '马林巴与拨弦 · 112 BPM', icon: '🍋', file: 'bgm-lemon-soda.mp3' },
+    { id: 'bgm-breeze-break', title: '微风小憩', mood: '电钢琴与拇指琴 · 88 BPM', icon: '🍃', file: 'bgm-breeze-break.mp3' }
+  ];
+  var PREF_KEY = 'fruitkit.music.v1';
+  var DEFAULTS = { on: true, volume: 0.35, track: 0 };
+  var prefs = loadPrefs();
+  var audio = null;
+  var audioTrack = -1;
+  var audioFailed = false;
+  var trackButtons = [];
+  var modalOpen = false;
+
+  var btn = document.getElementById('btnSettings');
+  var modal = document.getElementById('settingsModal');
+  if (!btn || !modal) return;
+  var musicToggle = document.getElementById('settingsMusicToggle');
+  var tracksBox = document.getElementById('settingsTracks');
+  var volume = document.getElementById('settingsVolume');
+  var volumeVal = document.getElementById('settingsVolumeVal');
+  var nowEl = document.getElementById('settingsNowPlaying');
+  var sfxToggle = document.getElementById('settingsSfxToggle');
+  var closeBtn = document.getElementById('settingsClose');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function loadPrefs() {
+    var out = { on: DEFAULTS.on, volume: DEFAULTS.volume, track: DEFAULTS.track };
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return out;
+      var p = JSON.parse(raw);
+      if (typeof p.on === 'boolean') out.on = p.on;
+      if (isFinite(p.volume)) out.volume = Math.max(0, Math.min(1, Number(p.volume)));
+      if (isFinite(p.track)) out.track = Math.max(0, Math.min(TRACKS.length - 1, Math.round(Number(p.track))));
+    } catch (e) { }
+    return out;
+  }
+  function savePrefs() {
+    try { window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) { }
+  }
+  function isPlaying() { return !!(audio && !audio.paused && !audio.ended); }
+
+  function initAudio() {
+    if (audio) return true;
+    if (typeof window.Audio !== 'function') return false;
+    try {
+      audio = new window.Audio();
+      audio.preload = 'auto';
+      audio.loop = true;
+      audio.volume = prefs.volume;
+      audio.addEventListener('playing', function () { audioFailed = false; updateUI(); });
+      audio.addEventListener('pause', updateUI);
+      audio.addEventListener('canplay', updateUI);
+      audio.addEventListener('error', function () {
+        audioFailed = true;
+        updateUI();
+        if (typeof showToast === 'function') showToast('🎵 背景音乐加载失败，请检查网络后重试');
+      });
+    } catch (e) { audio = null; return false; }
+    return true;
+  }
+  function ensureTrack(index) {
+    if (!initAudio()) return false;
+    if (index < 0 || index >= TRACKS.length) index = 0;
+    if (audioTrack === index) return true;
+    audioTrack = index;
+    audioFailed = false;
+    try {
+      audio.pause();
+      audio.src = 'music/' + TRACKS[index].file;
+      audio.load();
+    } catch (e) { audioFailed = true; }
+    return true;
+  }
+  function playMusic() {
+    if (!prefs.on || !initAudio()) { updateUI(); return; }
+    if (!ensureTrack(prefs.track)) { updateUI(); return; }
+    if (!audio.paused) { updateUI(); return; }
+    try {
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () { /* 等待用户第一次点击 */ });
+    } catch (e) { }
+    updateUI();
+  }
+  function setMusicEnabled(on) {
+    prefs.on = !!on;
+    savePrefs();
+    if (prefs.on) {
+      if (ensureTrack(prefs.track)) playMusic();
+    } else if (audio) {
+      audio.pause();
+    }
+    updateUI();
+  }
+  function selectTrack(index) {
+    if (index < 0 || index >= TRACKS.length) return;
+    prefs.track = index;
+    savePrefs();
+    ensureTrack(index);
+    if (prefs.on) playMusic();
+    updateUI();
+    if (typeof showToast === 'function') showToast('🎵 ' + TRACKS[index].title + ' · ' + TRACKS[index].mood);
+  }
+
+  function renderTracks() {
+    if (!tracksBox) return;
+    tracksBox.innerHTML = TRACKS.map(function (t, i) {
+      return '<button class="set-track" type="button" data-track="' + i + '" aria-pressed="false">' +
+        '<span class="set-track-art" aria-hidden="true">' + t.icon + '</span>' +
+        '<span class="set-track-meta"><b class="set-track-name">' + esc(t.title) + '</b>' +
+        '<span class="set-track-mood">' + esc(t.mood) + '</span></span>' +
+        '<span class="set-track-state"><span class="set-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<span class="set-track-text">试听</span></span></button>';
+    }).join('');
+    trackButtons = Array.prototype.slice.call(tracksBox.querySelectorAll('[data-track]'));
+    trackButtons.forEach(function (b) {
+      b.addEventListener('click', function () { selectTrack(Number(b.dataset.track)); });
+    });
+    updateTrackStates();
+  }
+  function updateTrackStates() {
+    trackButtons.forEach(function (b, i) {
+      var on = i === prefs.track;
+      var playing = on && prefs.on && isPlaying();
+      b.classList.toggle('on', on);
+      b.classList.toggle('playing', playing);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var t = b.querySelector('.set-track-text');
+      if (t) t.textContent = playing ? '播放中' : (on ? '已选择' : '试听');
+    });
+  }
+  function refreshSfxToggle() {
+    if (!sfxToggle) return;
+    var api = window.FruitSlice;
+    var can = !!(api && typeof api.setMuted === 'function');
+    sfxToggle.disabled = !can;
+    if (can) sfxToggle.checked = !api.isMuted();
+  }
+  function updateUI() {
+    var playing = prefs.on && isPlaying();
+    btn.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-label', prefs.on ? (playing ? '设置 · 背景音乐正在播放' : '设置 · 背景音乐已开启') : '设置 · 背景音乐已关闭');
+    if (musicToggle) musicToggle.checked = prefs.on;
+    if (volume) volume.value = String(Math.round(prefs.volume * 100));
+    if (volumeVal) volumeVal.textContent = Math.round(prefs.volume * 100) + '%';
+    if (nowEl) {
+      var txt;
+      if (!prefs.on) txt = '已关闭 · 可以在下方随时重新开启';
+      else if (audioFailed) txt = '音频加载失败，请检查网络后重试';
+      else if (playing) txt = '正在播放 · ' + TRACKS[prefs.track].title;
+      else txt = '已开启 · 轻触页面任意处即可开始播放';
+      nowEl.textContent = txt;
+      nowEl.classList.toggle('is-playing', playing);
+    }
+    updateTrackStates();
+  }
+
+  function openSettings() {
+    modalOpen = true;
+    refreshSfxToggle();
+    updateUI();
+    modal.hidden = false;
+    document.documentElement.classList.add('fk-settings-open');
+    if (prefs.on) playMusic();
+    if (closeBtn) window.setTimeout(function () { try { closeBtn.focus(); } catch (e) { } }, 30);
+  }
+  function closeSettings(returnFocus) {
+    modalOpen = false;
+    modal.hidden = true;
+    document.documentElement.classList.remove('fk-settings-open');
+    if (returnFocus !== false) { try { btn.focus(); } catch (e) { } }
+  }
+
+  btn.addEventListener('click', openSettings);
+  if (closeBtn) closeBtn.addEventListener('click', function () { closeSettings(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeSettings(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modalOpen) { e.preventDefault(); closeSettings(); }
+  });
+  window.addEventListener('hashchange', function () { if (modalOpen) closeSettings(false); });
+
+  if (musicToggle) musicToggle.addEventListener('change', function () { setMusicEnabled(musicToggle.checked); });
+  if (volume) volume.addEventListener('input', function () {
+    prefs.volume = Math.max(0, Math.min(1, Number(volume.value) / 100));
+    if (audio) audio.volume = prefs.volume;
+    savePrefs();
+    updateUI();
+  });
+  if (sfxToggle) sfxToggle.addEventListener('change', function () {
+    var api = window.FruitSlice;
+    if (!api || typeof api.setMuted !== 'function') return;
+    api.setMuted(!sfxToggle.checked);
+    if (typeof showToast === 'function') showToast(sfxToggle.checked ? '🍉 切水果音效已开启' : '🍉 切水果音效已关闭');
+  });
+
+  /* 浏览器阻止有声自动播放时：在用户第一次点击/触摸/按键时开始播放。 */
+  function tryOnGesture() {
+    if (!prefs.on || !audio || !audio.paused) return;
+    playMusic();
+  }
+  document.addEventListener('pointerdown', tryOnGesture, { capture: true, passive: true });
+  document.addEventListener('touchstart', tryOnGesture, { capture: true, passive: true });
+  document.addEventListener('keydown', tryOnGesture, { capture: true, passive: true });
+
+  var resumeAfterHidden = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      resumeAfterHidden = !!(audio && !audio.paused);
+      if (audio) audio.pause();
+    } else if (resumeAfterHidden && prefs.on) {
+      playMusic();
+      resumeAfterHidden = false;
+    }
+  });
+
+  renderTracks();
+  updateUI();
+  /* 先尝试自动播放；被浏览器策略拦下也没关系，第一次点击后会由 tryOnGesture 接着播放。 */
+  if (prefs.on) playMusic();
+
+  window.FruitMusic = {
+    tracks: TRACKS,
+    prefs: prefs,
+    play: playMusic,
+    pause: function () { if (audio) audio.pause(); updateUI(); },
+    open: openSettings,
+    close: closeSettings,
+    select: selectTrack,
+    isPlaying: isPlaying
+  };
+})();
+
+  /* SECTION: start */
   syncStatus();
   showView(currentRoute());
   renderHome();

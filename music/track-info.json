@@ -1,0 +1,32 @@
+{
+  "credit": "水果大王原创 · 程序合成",
+  "tracks": [
+    {
+      "id": "bgm-sunny-orchard",
+      "title": "晨光果园",
+      "mood": "晴朗木琴 · 104 BPM",
+      "icon": "🍊",
+      "file": "bgm-sunny-orchard.mp3",
+      "seconds": 18.46,
+      "bpm": 104
+    },
+    {
+      "id": "bgm-lemon-soda",
+      "title": "柠檬汽水",
+      "mood": "马林巴与拨弦 · 112 BPM",
+      "icon": "🍋",
+      "file": "bgm-lemon-soda.mp3",
+      "seconds": 17.14,
+      "bpm": 112
+    },
+    {
+      "id": "bgm-breeze-break",
+      "title": "微风小憩",
+      "mood": "电钢琴与拇指琴 · 88 BPM",
+      "icon": "🍃",
+      "file": "bgm-breeze-break.mp3",
+      "seconds": 21.82,
+      "bpm": 88
+    }
+  ]
+}
