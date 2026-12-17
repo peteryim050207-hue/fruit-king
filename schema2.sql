@@ -5,12 +5,15 @@
 -- 变幻卡解锁（收集并消耗该大类 **每一种** 白色卡各 10 张，原子扣除）、
 -- 新普通卡入池、卡池总数 253。成就共 28 项（落在 20-30 项区间）。
 -- 重复执行本文件可把旧版 20 张累计规则升级为「每种各 10 张」。
+-- 第 11 轮：新账号 / 重置后的初始水果币 = 0（coins 列默认值改为 0）。
 -- ============================================================
 
 -- ---------- 1. 档案补字段 ----------
 alter table public.fk_profiles add column if not exists code     text unique;
 alter table public.fk_profiles add column if not exists ach      jsonb not null default '{}'::jsonb;
 alter table public.fk_profiles add column if not exists spent_n  int   not null default 0;
+-- 初始水果币：0。已有账号的余额不会因重跑本文件而改动。
+alter table public.fk_profiles alter column coins set default 0;
 -- 新建账号的默认卡池总数也必须是 253（否则新账号首帧显示 211）。
 alter table public.fk_profiles alter column cards_total set default 253;
 update public.fk_profiles set cards_total = 253 where cards_total <> 253;
@@ -574,14 +577,14 @@ begin
   select coins into before_coins from fk_profiles where uid = p for update;
   if not found then raise exception '档案不存在'; end if;
   update fk_profiles
-     set coins = 1000000, cards_total = 253, scans = 0,
+     set coins = 0, cards_total = 253, scans = 0,
          slice_best = 0, slice_earn = 0, slice_sliced = 0,
          pulls = 0, card_map = '{}'::jsonb, upg = '[]'::jsonb,
          ach = '{}'::jsonb, spent_n = 0
    where uid = p;
   delete from fk_sightings where uid = p;
   insert into fk_ledger(uid, kind, delta, coins_after, detail)
-    values (p, 'reset', 1000000 - coalesce(before_coins, 0), 1000000, '{}'::jsonb);
+    values (p, 'reset', 0 - coalesce(before_coins, 0), 0, '{}'::jsonb);
   return public.fk_get_state();
 end $$;
 

@@ -951,7 +951,7 @@ img { max-width: 100%; display: block; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-B</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-C</b></span>
   </section>
 
   <nav class="menu">
@@ -1034,7 +1034,7 @@ img { max-width: 100%; display: block; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-B</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-C</span></p>
     </span>
   </header>
 
@@ -2004,7 +2004,7 @@ window.__FK_BOOT__ = function () {
 
   /* SECTION: state */
   var STORE_KEY = 'fruitkit.state.v1';
-  var DEFAULT_STATE = { cards: 18, cardsTotal: 60, coins: 1000000 };
+  var DEFAULT_STATE = { cards: 18, cardsTotal: 60, coins: 0 };
   function loadState() {
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
@@ -2024,7 +2024,7 @@ window.__FK_BOOT__ = function () {
     /* 云版：余额完全由服务端决定，禁止本机覆盖 */
     if (window.FK && window.FK.logged && window.FK.logged()) return;
     var FLAG = 'fruitkit.balanceSeed.v1';
-    var WANT = 1000000;
+    var WANT = 0;
     try {
       if (window.localStorage.getItem(FLAG) === String(WANT)) return;
       state.coins = WANT;
