@@ -1,4 +1,4 @@
-水果大王 · 云版部署与使用说明（第 9-15 轮 · 更新 2026-12-18）
+水果大王 · 云版部署与使用说明（第 9-16 轮 · 更新 2026-12-18）
 ================================================================
 
 这一版在上一版（云账号 + 切水果 + 升级树 + 抽卡收藏）的基础上，完成了用户列的 8 项：
@@ -70,7 +70,18 @@
     重写 fk_friends 带 online；fk_get_state 返回 invisible/last_seen_ms）。本项目已在线执行。
   · 第 15 轮更新公告 4 条，更新记录从 7 份增加到 8 份（基础版本 → 第 15 轮）。
 
-页面构建号：build 2026-12-18-G
+第 16 轮新增（2026-12-18，构建 build 2026-12-18-H）：
+  · 首页主菜单新增「📰 果闻」→ `#/news`：每天 18:00（北京时间）展示当日水果新闻，附往期果闻列表。
+  · 每条果闻有分类、标题、发布时间、来源、原文链接；默认无摘要，不转载全文。
+  · 免费采集：`news/fetch_news.py` 用 Google News RSS + 人民网/中国新闻网公开 RSS；
+    GitHub Actions `.github/workflows/fruit-news.yml` 每天 UTC 09:00（北京 17:00）生成 `news/daily.json`，
+    18:00 前端按 `publish_at` 展示。无需付费服务器，公开仓库 Actions 不花 AI 费用。
+  · AI 可选：默认 `NEWS_AI_SUMMARY=0`、不配 Key 即纯免费；在 GitHub repo 配 Secret `DASHSCOPE_API_KEY`
+    和 Variable `NEWS_AI_SUMMARY=auto` 后，只按标题写 ≤55 字短摘要；失败自动 `summary_mode:none`，不影响发布。
+  · 前端 `news/daily.json`：GitHub Pages 读同源；Cloudflare 镜像优先读 GitHub Pages 绝对 URL（CORS 已确认），失败再用同源旧文件。
+  · 第 16 轮更新公告 4 条，更新记录从 8 份增加到 9 份（基础版本 → 第 16 轮）。
+
+页面构建号：build 2026-12-18-H
 
 【当前线上状态 · 2026-12-17 已上线】
   ★ 手机可直接打开的站点（GitHub Pages，2026-12-17 部署并实测通过）：
@@ -90,6 +101,9 @@ index.html                    页面（所有 CSS/JS/缩略图已内联，约 3.
 cloud-config.js               公开配置：Supabase URL、anon public key、AI 函数名/显示模型
 cards/                        253 张卡图（缩略图 + 大图，约 16 MB，必须保留相对路径）
 music/                        3 首原创 BGM（mp3，约 0.8 MB）+ track-info.json，必须与页面一起上传
+news/fetch_news.py            果闻采集器（公开 RSS，可无 AI 免费运行；AI 启用在 GitHub 仓库变量/Secret 控制）
+news/requirements.txt         可选 Google News 链接解析依赖（googlenewsdecoder==0.2.2）
+news/daily.json               每日果闻数据（GitHub Actions 生成，最多 30 天，前端按 publish_at 展示）
 schema.sql                    第 1-7 轮基础建表/记账函数（新项目第一次要先跑）
 schema2.sql                   第 8/9 轮增量（本项目必须重跑最新版一次，已幂等）
 schema3.sql                   第 12 轮增量：在线人数表 fk_online + fk_online_beat()（anon 可执行）
@@ -205,14 +219,14 @@ supabase/config.toml          Supabase CLI 最小配置（project_id 已指向�
   变幻卡「每一种白卡各 10 张」规则（故意少 1 张拒绝且原子不扣；每种恰扣 10 张）。
 · test-fruit-ai.js：27 项通过 — Edge Function 处理器：登录校验、vision/pick 提示词与返回、
   pick 白名单、上游 429/非 JSON/缺 Key 的错误映射、响应不泄露 Key。
-· e2e-round9.js：104 项通过 — 真实无头 Chrome 390×844 手机视口（新增好友在线/离线、个人主页隐身、
-  识水果记录、全屏切水果/全屏比例下 Canvas 分辨率等断言，以及全部历史功能回归）；
+· e2e-round9.js：110 项通过 — 真实无头 Chrome 390×844 手机视口（新增果闻菜单/数据/来源链接/无 AI 降级/
+  往期与刷新断言，以及全部历史功能回归）；
   无配置直接上传识别成功、识别记录写入（水果/品种/成熟时期/时间）、
   右下角成就按钮领取+10000、好友添加与好友排行榜、
   吃什么水果呢三组选择→3 种推荐、变幻卡明细与解锁自动扣 10 张、无控制台异常；
   第 10 轮新增：设置按钮在右上角第一行最右、3 首 BGM 可播放/切换、音量 60% 与曲目持久化、
   背景音乐关闭/重开、切水果音效开关与持久化均通过。
-· test-cloud.js 39 项通过（云账号/记账/游客启动回归）；chk-out8.js 69 项通过；test-pglite-round9.mjs 44 项通过
+· test-cloud.js 39 项通过（云账号/记账/游客启动回归）；chk-out8.js 75 项通过；test-pglite-round9.mjs 44 项通过
   （新增 schema4 的在线心跳、隐身、好友在线字段测试）。
 · test-pglite-round9.mjs：39 项通过 — 在 PGlite（PostgreSQL WASM 内核）里真实执行
   schema.sql + schema2.sql，验证了真实 PL/pgSQL 的邀请码、好友互关/双向解除、排行榜、

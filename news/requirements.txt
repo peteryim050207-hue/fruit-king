@@ -1,0 +1,2 @@
+# 只用于把 Google News 的跳转链接解析回原始新闻链接；解析失败会自动退回来源主页。
+googlenewsdecoder==0.2.2

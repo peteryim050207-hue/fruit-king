@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-18T02:14:49+08:00",
+  "schedule": "每天 18:00（北京时间）",
+  "days": [
+    {
+      "date": "2026-12-18",
+      "publish_at": "2026-12-18T02:14:49+08:00",
+      "generated_at": "2026-12-18T02:14:49+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "视频丨16人两天抢收6000斤柑橘，麻阳这场助农超有温度！",
+          "summary": "",
+          "source": "湖南红网",
+          "url": "https://hn.rednet.cn/content/646056/51/16577984.html",
+          "published_at": "2026-12-17T03:09:41Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "潍坊寿光：进口车厘子上市 价格亲民卖得俏 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34712890",
+          "published_at": "2026-12-16T08:35:01Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "外出取经学先进 提质增效促发展 湖南省园艺研究所赴浙江考察学习特色水果产业",
+          "summary": "",
+          "source": "湖南红网",
+          "url": "https://edu.rednet.cn/content/646056/59/16569921.html",
+          "published_at": "2026-12-15T03:10:17Z",
+          "category": "产业种植"
+        },
+        {
+          "title": "中亚推进水果生产计划，而乌兹别克斯坦柿子出口量下降5.5%",
+          "summary": "",
+          "source": "全球果蔬网",
+          "url": "https://www.freshplaza.cn/article/9902995/zhong-ya-tui-jin-shui-guo-sheng-chan-ji-hua-er-wu-zi-bie-ke-si-tan-shi-zi-chu-kou-liang-xia-jiang-5-5/",
+          "published_at": "2026-12-17T00:11:00Z",
+          "category": "进出口"
+        },
+        {
+          "title": "陈达虎：从律师到新农人，以技术解锁热带水果“高产值密码”｜自贸港的年轻人",
+          "summary": "",
+          "source": "凤凰网",
+          "url": "https://feng.ifeng.com/c/8ysjkMqGWSe",
+          "published_at": "2026-12-15T11:11:57Z",
+          "category": "新品种·科技"
+        }
+      ]
+    }
+  ]
+}

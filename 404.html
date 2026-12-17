@@ -1172,6 +1172,80 @@ body.fk-games-view { overflow: hidden; }
   #view-games .scan-head { left: 6px; right: 6px; gap: 6px; padding: 5px 6px; }
   #view-games .scan-title p { display: none; }
 }
+/* ---------- 第 16 轮：果闻板块 ---------- */
+.mi-news .mi-icon { background: linear-gradient(145deg, #fff0c7, #ffd88a); }
+.news-refresh { flex: none; padding: 8px 12px; font-size: 11.5px; font-weight: 800; }
+.news-today {
+  padding-top: 18px; background: linear-gradient(155deg, #fffdf6 0%, #fff8e8 56%, #f3fbef 100%);
+  border: 2px solid rgba(255,255,255,.9);
+}
+.news-hero { padding: 0 3px 7px; }
+.news-kicker {
+  display: inline-flex; align-items: center; gap: 4px; margin-bottom: 5px;
+  padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg,#ffbb4a,#ff8b3d);
+  color: #4e2905; font-size: 10.5px; font-weight: 900; letter-spacing: .04em;
+}
+.news-day-title { margin: 0; font-size: 23px; line-height: 1.35; font-weight: 900; color: #5b3312; }
+.news-day-sub { margin: 5px 0 0; font-size: 11.5px; line-height: 1.6; color: #96734d; }
+.news-list { display: grid; gap: 10px; margin-top: 12px; }
+.news-item {
+  padding: 12px 12px 10px; border-radius: 16px; border: 1.5px solid rgba(215,160,85,.18);
+  background: rgba(255,255,255,.82); box-shadow: 0 4px 14px rgba(180,115,45,.06);
+}
+.news-item-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.news-tag {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+  font-size: 10px; font-weight: 900; line-height: 1.45; white-space: nowrap;
+}
+.news-tag.price { background: #ffe3df; color: #b34827; }
+.news-tag.trade { background: #e2eefc; color: #246090; }
+.news-tag.tech { background: #e7e5ff; color: #5144a0; }
+.news-tag.weather { background: #dff5f1; color: #197067; }
+.news-tag.policy { background: #fff0cc; color: #94600d; }
+.news-tag.industry { background: #e8f5d9; color: #496d1c; }
+.news-tag.health { background: #ffe8f0; color: #a13e62; }
+.news-tag.other { background: #f1eadf; color: #7f684a; }
+.news-ai {
+  display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px;
+  background: #edf0ff; color: #58649d; font-size: 9px; font-weight: 800; white-space: nowrap;
+}
+.news-item-top time { margin-left: auto; font-size: 10.5px; color: #af9473; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.news-item-title { margin: 7px 0 0; font-size: 15.5px; line-height: 1.55; font-weight: 900; color: #4e2e12; }
+.news-summary { margin: 5px 0 0; font-size: 12px; line-height: 1.7; color: #80603e; }
+.news-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; padding-top: 7px; border-top: 1px dashed #eddac2; }
+.news-source { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: #9d8160; }
+.news-link {
+  flex: none; font-size: 11px; font-weight: 800; color: #c36920; text-decoration: none;
+  padding: 3px 0 3px 5px; white-space: nowrap;
+}
+.news-link:hover { color: #a34c0d; text-decoration: underline; }
+.news-disclaimer { margin: 12px 3px 0; font-size: 10.5px; line-height: 1.7; color: #a38a6b; }
+.news-loading, .news-empty, .news-error {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 22px 12px; text-align: center; font-size: 12px; line-height: 1.7; color: #967752;
+}
+.news-error { color: #ae5736; }
+.news-error b { font-size: 14px; }
+.news-retry { margin-top: 3px; padding: 7px 16px; font-size: 12px; }
+.news-archive { background: rgba(255,255,255,.7); }
+.news-archive .card-title { margin: 0 0 6px; }
+.news-archive-list { display: grid; gap: 7px; }
+.news-past {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  padding: 9px 11px; border-radius: 13px; border: 1.5px solid rgba(190,140,80,.16);
+  background: #fffaf0; color: #5a3a18; font: inherit; text-align: left; cursor: pointer;
+}
+.news-past:hover { border-color: #ffbd73; background: #fff6e4; }
+.news-past:active { transform: scale(.99); }
+.news-past-date { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.news-past-date b { font-size: 13.5px; font-weight: 900; color: #5a3515; }
+.news-past-date small { font-size: 10.5px; color: #a18462; }
+.news-past-arrow { flex: none; font-size: 19px; color: #d19755; }
+.news-arch-empty { margin: 5px 3px 2px; font-size: 11.5px; line-height: 1.65; color: #a08564; }
+@media (max-width: 360px) {
+  .news-day-title { font-size: 21px; }
+  .news-item-title { font-size: 15px; }
+}
 </style>
 </head>
 <body>
@@ -1220,7 +1294,7 @@ body.fk-games-view { overflow: hidden; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-18-G</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-18-H</b></span>
   </section>
 
   <nav class="menu">
@@ -1241,6 +1315,16 @@ body.fk-games-view { overflow: hidden; }
         <span class="mi-desc">选状态、口味和功能性 · 大模型帮你搭配</span>
       </span>
       <span class="badge badge-live">AI 推荐</span>
+      <span class="mi-arrow" aria-hidden="true">›</span>
+    </button>
+
+    <button class="menu-item mi-news" type="button" data-nav="news">
+      <span class="mi-icon" aria-hidden="true">📰</span>
+      <span class="mi-body">
+        <span class="mi-title">果闻</span>
+        <span class="mi-desc">每天 18:00 · 当日水果新闻精选</span>
+      </span>
+      <span class="badge badge-live">每日更新</span>
       <span class="mi-arrow" aria-hidden="true">›</span>
     </button>
 
@@ -1293,7 +1377,7 @@ body.fk-games-view { overflow: hidden; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-18-G</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-18-H</span></p>
     </span>
   </header>
 
@@ -1574,6 +1658,33 @@ body.fk-games-view { overflow: hidden; }
   </section>
   <section class="card pick-result" id="pickResult" hidden></section>
   <p class="note">推荐由内置大模型根据一般营养常识生成，仅供日常饮食参考，不构成医疗建议；有疾病、过敏或特殊饮食限制请遵医嘱。每次推荐都会实时调用大模型，请勿频繁点击。</p>
+</main>
+
+<!-- SECTION: view-news -->
+<main class="app view is-hidden" id="view-news">
+  <header class="scan-head">
+    <button class="btn-back" type="button" id="btnNewsBack" aria-label="返回主界面">‹</button>
+    <span class="scan-title">
+      <h2>🍊 果闻</h2>
+      <p>每天 18:00 · 当日水果新闻精选</p>
+    </span>
+    <button class="btn-ghost news-refresh" type="button" id="btnNewsRefresh">刷新</button>
+  </header>
+
+  <section class="card news-today" id="newsToday">
+    <div class="news-hero">
+      <span class="news-kicker" id="newsKicker">今日果闻</span>
+      <h3 class="news-day-title" id="newsDayTitle">正在读取果闻…</h3>
+      <p class="news-day-sub" id="newsDaySub">每天 18:00 更新 · 自动汇总公开新闻来源</p>
+    </div>
+    <div class="news-list" id="newsList"><div class="news-loading">正在从云端读取每日果闻…</div></div>
+    <p class="news-disclaimer">内容由公开新闻来源自动汇总，只保留标题、来源与原文链接，不转载全文。AI 摘要（若启用）只参考标题，请以原始报道为准。</p>
+  </section>
+
+  <section class="card news-archive" id="newsArchiveCard">
+    <h3 class="card-title">🗂️ 往期果闻</h3>
+    <div class="news-archive-list" id="newsArchiveList"></div>
+  </section>
 </main>
 
 <!-- SECTION: view-social -->
@@ -2508,7 +2619,7 @@ window.__FK_BOOT__ = function () {
   }
 
   /* SECTION: router */
-  var VIEWS = ['home', 'scan', 'pick', 'games', 'upgrade', 'profile', 'social', 'collection', 'gacha'];
+  var VIEWS = ['home', 'scan', 'pick', 'news', 'games', 'upgrade', 'profile', 'social', 'collection', 'gacha'];
   var viewEls = {
     home: document.getElementById('view-home'),
     scan: document.getElementById('view-scan'),
@@ -2518,7 +2629,8 @@ window.__FK_BOOT__ = function () {
     upgrade: document.getElementById('view-upgrade'),
     profile: document.getElementById('view-profile'),
     social: document.getElementById('view-social'),
-    pick: document.getElementById('view-pick')
+    pick: document.getElementById('view-pick'),
+    news: document.getElementById('view-news')
   };
   function currentRoute() {
     var h = (window.location.hash || '').replace(/^#\/?/, '');
@@ -5932,9 +6044,21 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 (function () {
   'use strict';
 
-  var CURRENT_BUILD = 'build 2026-12-18-G';
+  var CURRENT_BUILD = 'build 2026-12-18-H';
   var RELEASES = [{
     build: CURRENT_BUILD,
+    date: '2026-12-18',
+    badge: '✨ 第 16 轮更新',
+    title: '果闻上线：每天 18:00 的水果新闻',
+    lead: '首页新增「果闻」板块，每天下午 6 点推荐当天水果行业新闻。优先使用免费公开来源，AI 只作为可选摘要。',
+    items: [
+      ['📰', '<b>果闻板块</b>：首页菜单新增「果闻」，每天 18:00 展示当日水果行业新闻精选，并可翻看往期。'],
+      ['⚡', '<b>优先免费</b>：由公开 RSS 来源和 GitHub Actions 自动更新，不依赖付费服务器，也不使用 AI 也能完整运行。'],
+      ['🤖', '<b>AI 可选降级</b>：默认只显示标题、来源和原文链接；配置 AI 后才生成简短摘要，AI 失败会自动退回无摘要版本。'],
+      ['🔗', '<b>来源可查</b>：每条果闻都带来源名、发布时间和原文链接，不整篇转载，内容以原始报道为准。']
+    ]
+  }, {
+    build: 'build 2026-12-18-G',
     date: '2026-12-18',
     badge: '✨ 第 15 轮更新',
     title: '好友状态、识水果记录与全屏切水果',
@@ -6393,6 +6517,214 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     if (name === 'scan') load(true);
   };
   window.FruitScanHistory = { refresh: load };
+})();
+/* SECTION: news-module 果闻（免费 RSS 数据，每天 18:00 北京时间展示） */
+(function () {
+  'use strict';
+  var view = document.getElementById('view-news');
+  if (!view) return;
+  var elKicker = document.getElementById('newsKicker');
+  var elDayTitle = document.getElementById('newsDayTitle');
+  var elDaySub = document.getElementById('newsDaySub');
+  var elList = document.getElementById('newsList');
+  var elArchive = document.getElementById('newsArchiveList');
+  var btnRefresh = document.getElementById('btnNewsRefresh');
+  var GH_URL = 'https://peteryim050207-hue.github.io/fruit-king/news/daily.json';
+  var state = { data: null, loading: false, error: '', selectedDate: '', shownDate: '' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? u : ''; }
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function fmtLongDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return String(s || '');
+    return m[1] + '年' + Number(m[2]) + '月' + Number(m[3]) + '日';
+  }
+  function fmtShortDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    return m ? Number(m[2]) + '月' + Number(m[3]) + '日' : String(s || '');
+  }
+  function fmtDateTime(iso) {
+    var d = new Date(iso || '');
+    if (isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function cstDate(ms) { return new Date(ms + 8 * 3600 * 1000).toISOString().slice(0, 10); }
+  function publishMs(d) {
+    var t = Date.parse(d && d.publish_at ? d.publish_at : '');
+    if (isFinite(t)) return t;
+    t = Date.parse((d && d.date ? d.date : '') + 'T18:00:00+08:00');
+    return isFinite(t) ? t : 0;
+  }
+  function visibleDays() {
+    var now = Date.now();
+    return ((state.data && state.data.days) || []).filter(function (d) {
+      return d && d.date && Array.isArray(d.items) && publishMs(d) <= now;
+    }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  }
+  function newsUrls() {
+    var host = String(location.hostname || '').toLowerCase();
+    var local = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+    if (local || /\.github\.io$/.test(host)) return ['news/daily.json'];
+    return [GH_URL, 'news/daily.json'];
+  }
+  function fetchJson(url) {
+    return fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (!j || !Array.isArray(j.days)) throw new Error('果闻数据格式不正确');
+        return j;
+      });
+  }
+  function fetchAny(urls, idx) {
+    return fetchJson(urls[idx]).catch(function (e) {
+      if (idx + 1 < urls.length) return fetchAny(urls, idx + 1);
+      throw e;
+    });
+  }
+  var CATCLS = {
+    '价格行情': 'price', '进出口': 'trade', '新品种·科技': 'tech', '天气预警': 'weather',
+    '政策动态': 'policy', '产业种植': 'industry', '消费健康': 'health', '行业动态': 'other'
+  };
+  function loadingHtml() { return '<div class="news-loading">正在从云端读取每日果闻…</div>'; }
+  function errorHtml(msg) {
+    return '<div class="news-error"><b>果闻暂时没读出来</b><span>' + esc(msg || '请稍后再试') + '</span>' +
+      '<button class="btn-ghost news-retry" type="button" id="btnNewsRetry">重试</button></div>';
+  }
+  function renderLoading() {
+    if (elKicker) elKicker.textContent = '今日果闻';
+    if (elDayTitle) elDayTitle.textContent = '正在读取果闻…';
+    if (elDaySub) elDaySub.textContent = '每天 18:00 更新 · 自动汇总公开新闻来源';
+    if (elList) elList.innerHTML = loadingHtml();
+    if (elArchive) elArchive.innerHTML = '';
+  }
+  function renderError(msg) {
+    if (elKicker) elKicker.textContent = '果闻';
+    if (elDayTitle) elDayTitle.textContent = '暂时没有读到果闻';
+    if (elDaySub) elDaySub.textContent = '每日 18:00 更新 · 可以稍后重试';
+    if (elList) {
+      elList.innerHTML = errorHtml(msg);
+      var retry = document.getElementById('btnNewsRetry');
+      if (retry) retry.addEventListener('click', function () { load(true); });
+    }
+    if (elArchive) elArchive.innerHTML = '';
+  }
+  function renderArchive(days, cur) {
+    if (!elArchive) return;
+    var rest = days.filter(function (d) { return d.date !== cur.date; }).slice(0, 14);
+    if (!rest.length) {
+      elArchive.innerHTML = '<p class="news-arch-empty">往期果闻会在这里慢慢积累。</p>';
+      return;
+    }
+    elArchive.innerHTML = rest.map(function (d) {
+      return '<button class="news-past" type="button" data-news-date="' + esc(d.date) + '">' +
+        '<span class="news-past-date"><b>' + esc(fmtShortDate(d.date)) + '</b><small>' + d.items.length + ' 条果闻</small></span>' +
+        '<span class="news-past-arrow" aria-hidden="true">›</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(elArchive.querySelectorAll('.news-past'), function (b) {
+      b.addEventListener('click', function () {
+        state.selectedDate = b.getAttribute('data-news-date') || '';
+        render();
+        try { view.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+      });
+    });
+  }
+  function render() {
+    if (!state.data) {
+      if (state.error) renderError(state.error); else renderLoading();
+      return;
+    }
+    var days = visibleDays();
+    if (!days.length) {
+      if (elKicker) elKicker.textContent = '今日果闻';
+      if (elDayTitle) elDayTitle.textContent = '今天的果闻还在路上';
+      if (elDaySub) elDaySub.textContent = '每天 18:00 准时更新，稍后再来看看吧';
+      if (elList) elList.innerHTML = '<div class="news-empty">今日果闻将在 18:00 更新。<br>可以先点「刷新」或稍后再回来。</div>';
+      if (elArchive) elArchive.innerHTML = '';
+      return;
+    }
+    var cur = null;
+    if (state.selectedDate) cur = days.filter(function (d) { return d.date === state.selectedDate; })[0];
+    if (!cur) cur = days[0];
+    state.shownDate = cur.date;
+    if (elKicker) elKicker.textContent = cur.date === cstDate(Date.now()) ? '今日果闻' : '往期果闻';
+    if (elDayTitle) elDayTitle.textContent = fmtLongDate(cur.date) + ' · ' + cur.items.length + ' 条';
+    if (elDaySub) elDaySub.textContent = (cur.lead || ('为你精选 ' + cur.items.length + ' 条水果行业动态')) + ' · 每天 18:00 更新';
+    if (elList) {
+      if (!cur.items.length) {
+        elList.innerHTML = '<div class="news-empty">这一期暂时没有可发布的果闻。</div>';
+      } else {
+        elList.innerHTML = cur.items.map(function (it) {
+          var cat = it.category || '行业动态';
+          var cls = CATCLS[cat] || 'other';
+          var sum = String(it.summary || '').trim();
+          var ai = sum && cur.summary_mode === 'ai' ? '<span class="news-ai">AI摘要</span>' : '';
+          var url = safeUrl(it.url);
+          return '<article class="news-item">' +
+            '<div class="news-item-top"><span class="news-tag ' + cls + '">' + esc(cat) + '</span>' + ai +
+            '<time>' + esc(fmtDateTime(it.published_at)) + '</time></div>' +
+            '<h4 class="news-item-title">' + esc(it.title || '') + '</h4>' +
+            (sum ? '<p class="news-summary">' + esc(sum) + '</p>' : '') +
+            '<div class="news-foot"><span class="news-source">来源：' + esc(it.source || '公开新闻') + '</span>' +
+            (url ? '<a class="news-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>' : '') +
+            '</div></article>';
+        }).join('');
+      }
+    }
+    renderArchive(days, cur);
+  }
+  function load(resetSelection) {
+    if (state.loading) return Promise.resolve();
+    if (resetSelection) state.selectedDate = '';
+    state.loading = true;
+    if (!state.data) renderLoading();
+    var done = fetchAny(newsUrls(), 0).then(function (j) {
+      state.loading = false;
+      state.data = j;
+      state.error = '';
+      render();
+      return j;
+    }).catch(function (e) {
+      state.loading = false;
+      state.error = (e && e.message) || '网络异常';
+      if (!state.data) renderError(state.error);
+      return null;
+    });
+    return done;
+  }
+  if (btnRefresh) btnRefresh.addEventListener('click', function () {
+    load(true).then(function (j) {
+      if (typeof showToast === 'function') showToast(j ? '果闻已刷新' : '果闻暂时没刷新出来');
+    });
+  });
+  var btnBack = document.getElementById('btnNewsBack');
+  if (btnBack) btnBack.addEventListener('click', function () { if (typeof go === 'function') go('home'); });
+  var _newsBaseShowView = showView;
+  showView = function (name) {
+    _newsBaseShowView(name);
+    if (name === 'news') load(true);
+  };
+  /* 页面保持打开时：每 5 分钟尝试读取新一期；每 30 秒检查是否已到 18:00 的展示时间。 */
+  window.setInterval(function () {
+    if (!document.hidden && String(location.hash || '').indexOf('news') >= 0 && state.data) load(false);
+  }, 300000);
+  window.setInterval(function () {
+    if (document.hidden || !state.data || String(location.hash || '').indexOf('news') < 0 || state.selectedDate) return;
+    var days = visibleDays();
+    if (days.length && days[0].date !== state.shownDate) render();
+  }, 30000);
+  window.FruitNews = {
+    refresh: function () { return load(true); },
+    getState: function () { return state; },
+    visibleDays: visibleDays,
+    urls: newsUrls
+  };
 })();
   /* SECTION: start */
   syncStatus();
