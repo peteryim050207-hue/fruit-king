@@ -1088,6 +1088,90 @@ body.fk-games-view .decor { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .update-log-fab { transition: none; }
 }
+/* ---------- 第 15 轮：好友在线状态 / 个人主页隐身 ---------- */
+.fr-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.fr-name b { flex: 0 1 auto; min-width: 0; }
+.fr-bd .fr-state {
+  flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px;
+  border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+}
+.fr-state i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.fr-bd .fr-state.on { color: #19884d; background: #e6f8ec; }
+.fr-bd .fr-state.off { color: #9a8d7f; background: #f1ece4; }
+.pf-privacy {
+  display: flex; align-items: center; gap: 10px; margin-top: 9px; padding: 11px 12px;
+  border-radius: 16px; background: linear-gradient(145deg, #f7f2ff, #edf8ff);
+  border: 1px solid rgba(100,130,190,.16);
+}
+.pf-privacy-ic {
+  flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+  background: rgba(255,255,255,.86); font-size: 20px; box-shadow: 0 3px 10px rgba(80,100,170,.1);
+}
+.pf-privacy-body { flex: 1; min-width: 0; }
+.pf-privacy-body b { display: block; font-size: 14px; font-weight: 900; color: #3e3a58; line-height: 1.35; }
+.pf-privacy-body span { display: block; margin-top: 2px; font-size: 11px; line-height: 1.55; color: #8580a0; }
+.pf-privacy .set-switch { flex: none; }
+.pf-privacy-note { margin: 7px 3px 0; font-size: 10.5px; line-height: 1.65; color: #9691a5; }
+
+/* ---------- 第 15 轮：AI识水果界面里的识水果记录 ---------- */
+.scan-history { margin-top: 14px; }
+.sh-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sh-head-main { flex: 1; min-width: 0; }
+.sh-head .card-title { margin: 0; }
+.sh-head .cfg-note { margin: 5px 0 0; }
+.sh-refresh {
+  flex: none; padding: 7px 12px; border: 1.5px solid rgba(190,140,80,.24); border-radius: 12px;
+  background: rgba(255,255,255,.72); color: #7d5830; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.sh-refresh:active { transform: scale(.96); }
+.scan-history .sh-sum { margin: 10px 0 7px; }
+.sh-list { max-height: 360px; }
+.sh-row { align-items: center; }
+.sh-row .sh-ripe { color: #b06a25; font-weight: 700; }
+.sh-row time { font-variant-numeric: tabular-nums; }
+.sh-note { margin: 9px 2px 0; font-size: 10.5px; line-height: 1.6; color: #aa8a63; }
+.sh-loading, .sh-empty, .sh-error { padding: 13px 8px; text-align: center; font-size: 12px; line-height: 1.7; color: #9a7b56; }
+.sh-error { color: #bb5a3b; }
+
+/* ---------- 第 15 轮：切水果全屏 ---------- */
+body.fk-games-view { overflow: hidden; }
+#view-games.view-game {
+  position: fixed; inset: 0; z-index: 55;
+  width: 100vw; max-width: none; height: 100vh; height: 100dvh; min-height: 0;
+  margin: 0; padding: 0; display: flex; flex-direction: column;
+  background: #140c20; overflow: hidden;
+}
+#view-games.is-hidden { display: none !important; }
+#view-games > .card {
+  flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 0;
+  border: none; border-radius: 0; background: transparent; box-shadow: none;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#view-games > .card > .earn-chip,
+#view-games > .card > .game-load-note { display: none !important; }
+#view-games .slice-stage {
+  flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
+  border-radius: 0; box-shadow: none; background: #160d24;
+}
+#view-games .slice-stage canvas { width: 100%; height: 100%; }
+#view-games .scan-head {
+  position: absolute; top: max(8px, env(safe-area-inset-top, 0px)); left: 10px; right: 10px; z-index: 9;
+  margin: 0; padding: 6px 8px; border-radius: 16px; background: rgba(18,10,28,.82);
+  pointer-events: none;
+}
+#view-games .scan-head > * { pointer-events: auto; }
+#view-games .scan-head .btn-back { background: rgba(255,255,255,.17); color: #fff; box-shadow: none; }
+#view-games .scan-title h2 { color: #fff; }
+#view-games .scan-title p { color: #d8c5eb; }
+#view-games .scan-head .wallet-chip { background: rgba(255,255,255,.15); color: #fff; box-shadow: none; }
+#view-games .scan-head .wallet-chip b { color: #ffe1a3; }
+#view-games .scan-head .btn-upg { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.22); box-shadow: none; }
+#view-games .slice-hud { top: calc(env(safe-area-inset-top, 0px) + 58px); }
+#view-games .sc-cover { padding: calc(env(safe-area-inset-top, 0px) + 64px) 22px 24px; }
+@media (max-width: 360px) {
+  #view-games .scan-head { left: 6px; right: 6px; gap: 6px; padding: 5px 6px; }
+  #view-games .scan-title p { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1136,7 +1220,7 @@ body.fk-games-view .decor { display: none !important; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-F</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-18-G</b></span>
   </section>
 
   <nav class="menu">
@@ -1209,7 +1293,7 @@ body.fk-games-view .decor { display: none !important; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-F</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-18-G</span></p>
     </span>
   </header>
 
@@ -1241,6 +1325,18 @@ body.fk-games-view .decor { display: none !important; }
       <p class="preview-tip" id="previewTip">正在请求大模型…</p>
     </div>
     <p class="diag" id="diag" hidden></p>
+  </section>
+
+  <!-- SECTION: scan-history -->
+  <section class="card scan-history" id="scanHistoryCard">
+    <div class="sh-head">
+      <div class="sh-head-main">
+        <h3 class="card-title">📜 识水果记录</h3>
+        <p class="cfg-note">曾经识别过的水果、日期与识别结果都记在这里。</p>
+      </div>
+      <button class="sh-refresh" type="button" id="btnScanHistoryRefresh">刷新</button>
+    </div>
+    <div id="scanHistoryBody" aria-live="polite"><div class="sh-loading">正在读取识水果记录…</div></div>
   </section>
 
   <!-- SECTION: error -->
@@ -1611,7 +1707,7 @@ body.fk-games-view .decor { display: none !important; }
           <span class="perf-opt-ic" aria-hidden="true">⚖️</span><b>标准<span class="perf-rec">推荐</span></b><small>清晰画面<br>流畅度平衡</small>
         </button>
         <button class="perf-opt" type="button" role="radio" aria-checked="false" data-perf="ultra">
-          <span class="perf-opt-ic" aria-hidden="true">💎</span><b>极致</b><small>800×1000 高清<br>满粒子效果</small>
+          <span class="perf-opt-ic" aria-hidden="true">💎</span><b>极致</b><small>800 像素宽 高清<br>满粒子效果</small>
         </button>
       </div>
       <p class="perf-note" id="settingsPerfNote">当前：标准 · 清晰与流畅平衡 · 修改后下一局切水果生效</p>
@@ -1705,6 +1801,7 @@ body.fk-games-view .decor { display: none !important; }
 
   var logged = false, remote = {}, mem = {};
   var session = null;
+  var invisible = false;
 
   var store = {
     get length() { return Object.keys(CLOUD_KEYS).length; },
@@ -1782,6 +1879,8 @@ body.fk-games-view .decor { display: none !important; }
   /* ---------- 服务端存档 → 本机镜像 ---------- */
   function applyState(s) {
     if (!s) return;
+    invisible = !!s.invisible;
+    API.invisible = invisible;
     var map = s.card_map || {};
     remote['fruitkit.state.v1'] = JSON.stringify({
       cards: Number(s.cards) || Object.keys(map).length,
@@ -1896,7 +1995,8 @@ body.fk-games-view .decor { display: none !important; }
 
   function logout() {
     sb('/auth/v1/logout', 'POST', null, true).catch(function () { });
-    logged = false; session = null; remote = {};
+    logged = false; session = null; remote = {}; invisible = false;
+    API.invisible = false;
     rdel(SES_KEY);
     API.ready = false; API.user = null;
     if (gateEl && gateEl.parentNode) { try { gateEl.parentNode.removeChild(gateEl); } catch (e) { } }
@@ -2023,6 +2123,40 @@ body.fk-games-view .decor { display: none !important; }
     });
     sec.appendChild(pick);
     box.appendChild(sec);
+
+    /* ---------- 对好友隐身（个人主页设置） ---------- */
+    var psec = el('div', 'pf-sec');
+    psec.appendChild(el('h3', 'pf-h', '在线状态（对好友可见）'));
+    var prow = el('div', 'pf-privacy');
+    var pic = el('span', 'pf-privacy-ic', API.invisible ? '🕶️' : '🟢');
+    var pbody = el('span', 'pf-privacy-body');
+    var ptitle = el('b', '', API.invisible ? '已隐身' : '在线');
+    var psub = el('span', '', API.invisible ? '好友看到你为「离线」' : '好友可以看到你在线');
+    pbody.appendChild(ptitle); pbody.appendChild(psub);
+    var plab = el('label', 'set-switch');
+    var pin = el('input'); pin.type = 'checkbox'; pin.id = 'pfInvisible'; pin.checked = !!API.invisible;
+    pin.setAttribute('aria-label', '对好友隐身');
+    var psl = el('span', 'set-slider');
+    plab.appendChild(pin); plab.appendChild(psl);
+    prow.appendChild(pic); prow.appendChild(pbody); prow.appendChild(plab);
+    psec.appendChild(prow);
+    psec.appendChild(el('p', 'pf-privacy-note', '开启隐身后，好友列表里会把你显示为「离线」。不影响识别、切水果、抽卡等正常使用；关闭后立即恢复在线。'));
+    pin.addEventListener('change', function () {
+      var want = !!pin.checked;
+      pin.disabled = true;
+      API.setInvisible(want).then(function (now) {
+        pin.disabled = false;
+        pin.checked = !!now;
+        pic.textContent = now ? '🕶️' : '🟢';
+        ptitle.textContent = now ? '已隐身' : '在线';
+        psub.textContent = now ? '好友看到你为「离线」' : '好友可以看到你在线';
+        banner(now ? '🕶️ 已开启隐身：好友看到你为离线' : '🟢 已关闭隐身：好友可以看到你在线');
+      }).catch(function (e) {
+        pin.disabled = false; pin.checked = !want;
+        banner('⚠️ ' + e.message);
+      });
+    });
+    box.appendChild(psec);
 
     var nsec = el('div', 'pf-sec');
     nsec.appendChild(el('h3', 'pf-h', '昵称'));
@@ -2179,6 +2313,8 @@ body.fk-games-view .decor { display: none !important; }
       p_fruit: (p && (p.name_cn || p.name_en)) || '',
       p_variety: (p && (p.variety || p.category)) || '',
       p_ripe: ripeCn
+    }).then(function () {
+      try { if (window.dispatchEvent) window.dispatchEvent(new window.CustomEvent('fk:sighting')); } catch (e) { }
     }).catch(function () {
       return rpcRetry('fk_bump_scan', {}).catch(function () { });
     });
@@ -2218,7 +2354,15 @@ body.fk-games-view .decor { display: none !important; }
 
   var API = {
     user: null, ready: false, mode: 'cloud',
+    invisible: false,
     logged: function () { return logged; },
+    setInvisible: function (v) {
+      return rpcRetry('fk_set_invisible', { p_invisible: !!v }).then(function (r) {
+        invisible = !!((r && r.invisible !== undefined) ? r.invisible : v);
+        API.invisible = invisible;
+        return invisible;
+      });
+    },
     rpc: rpcRetry, settleSlice: settleSlice, pull: pull, buyUpgrade: buyUpgrade,
     edge: edgeCall,
     vision: function (dataUrl) { return edgeCall('fruit-ai', { kind: 'vision', image: dataUrl }); },
@@ -3539,7 +3683,7 @@ window.__FK_BOOT__ = function () {
   var LW = 800, LH = 1000;
   var GRAV = 1500;
 
-  /* PERF：切水果三档性能表现。smooth 最省、standard 平衡、ultra 保留 800×1000 高清。 */
+  /* PERF：切水果三档性能表现。smooth 最省、standard 平衡、ultra 保留 800 像素宽 高清。 */
   var PERF_KEY = 'fruitkit.games.perf.v1';
   var PERF_MODES = {
     smooth:   { label: '流畅', scale: 1,    maxW: 520, particles: 0.42, glow: false, slashGradient: false, bladeMax: 9,  shake: 0.5 },
@@ -3550,9 +3694,18 @@ window.__FK_BOOT__ = function () {
   try { var savedPerf = window.localStorage.getItem(PERF_KEY); if (PERF_MODES[savedPerf]) perfMode = savedPerf; } catch (e) { }
   function perfConf() { return PERF_MODES[perfMode] || PERF_MODES.standard; }
   function fitCanvas() {
-    var cw = Number(canvas.clientWidth) || 0;
-    if (!cw) cw = Number(stage.clientWidth) || 0;
-    if (!cw) cw = 354;
+    var cw = Number(canvas.clientWidth) || Number(stage.clientWidth) || 354;
+    var ch = Number(canvas.clientHeight) || Number(stage.clientHeight) || 0;
+    if (!ch) ch = Math.round(cw * 1.25);
+    /* 全屏后画布铺满屏幕：竖屏保持逻辑宽 800，横屏保持逻辑高 1000，重力随纵向比例缩放以保持手感。 */
+    if (ch >= cw) {
+      LW = 800;
+      LH = Math.max(800, Math.round(LW * ch / cw));
+    } else {
+      LH = 1000;
+      LW = Math.max(1000, Math.round(LH * cw / ch));
+    }
+    GRAV = 1500 * (LH / 1000);
     var cfg = perfConf();
     var w;
     if (perfMode === 'ultra') w = 800;
@@ -3565,8 +3718,9 @@ window.__FK_BOOT__ = function () {
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     try { g.setTransform(w / LW, 0, 0, h / LH, 0, 0); } catch (e) { }
     if (canvas.setAttribute) canvas.setAttribute('data-perf', perfMode);
-    return { w: w, h: h, mode: perfMode };
+    return { w: w, h: h, lw: LW, lh: LH, mode: perfMode };
   }
+
   function setPerfMode(mode) {
     if (!PERF_MODES[mode]) return perfMode;
     perfMode = mode;
@@ -4989,7 +5143,9 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       (f.length
         ? '<div class="fr-list">' + f.map(function (x) {
           return '<div class="fr-row"><span class="fr-av">' + esc(x.avatar || '🍉') + '</span>' +
-            '<span class="fr-bd"><b>' + esc(x.name) + '</b><span>' + fmt(x.coins) + ' 币 · ' + (x.cards || 0) + ' 卡</span></span>' +
+            '<span class="fr-bd"><span class="fr-name"><b>' + esc(x.name) + '</b>' +
+            '<span class="fr-state ' + (x.online ? 'on' : 'off') + '" data-uid="' + esc(x.uid) + '"><i></i>' + (x.online ? '在线' : '离线') + '</span></span>' +
+            '<span>' + fmt(x.coins) + ' 币 · ' + (x.cards || 0) + ' 卡</span></span>' +
             '<span class="fr-num"><b>' + fmt(x.best) + '</b>最高分</span>' +
             '<button class="soc-btn mini danger" type="button" data-del="' + esc(x.uid) + '" data-nm="' + esc(x.name) + '">解除</button></div>';
         }).join('') + '</div>'
@@ -5042,6 +5198,26 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
         }).catch(function (e) { showToast('⚠️ ' + ((e && e.message) || '操作失败')); });
       });
     });
+  }
+
+  /* 只刷新好友列表里的在线/离线标记，不重绘输入框和列表，避免打断输入邀请码。 */
+  function refreshFriendStates() {
+    if (!box || tab !== 'friends' || String(location.hash || '').indexOf('social') < 0) return;
+    if (!api() || !api().logged()) return;
+    call('fk_friends', {}).then(function (v) {
+      var list = Array.isArray(v) ? v : [];
+      cache.friends = list;
+      if (!box || tab !== 'friends') return;
+      var by = {};
+      list.forEach(function (x) { by[x.uid] = x; });
+      Array.prototype.forEach.call(box.querySelectorAll('.fr-state'), function (el) {
+        var x = by[el.getAttribute('data-uid')];
+        if (!x) return;
+        var on = !!x.online;
+        el.className = 'fr-state ' + (on ? 'on' : 'off');
+        el.innerHTML = '<i></i>' + (on ? '在线' : '离线');
+      });
+    }).catch(function () { });
   }
 
   /* ---------- 排行榜 ---------- */
@@ -5325,11 +5501,15 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       prefetched = true;
       call('fk_achievements', {}).then(function (v) { cache.ach = v || null; updateBadge(); }).catch(function () { });
     }
+    window.setInterval(refreshFriendStates, 20000);
   }
   init();
 
   window.FruitSocial = {
-    open: function (which) { if (!api() || !api().logged()) { showToast('请登录后使用'); return; } if (which) tab = which; go('social'); },
+    open: function (which) {
+      if (!api() || !api().logged()) { showToast('请登录后使用'); return; }
+      if (which) tab = which; go('social');
+    },
     refresh: function () { load(null); },
     badge: updateBadge
   };
@@ -5752,9 +5932,21 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 (function () {
   'use strict';
 
-  var CURRENT_BUILD = 'build 2026-12-17-F';
+  var CURRENT_BUILD = 'build 2026-12-18-G';
   var RELEASES = [{
     build: CURRENT_BUILD,
+    date: '2026-12-18',
+    badge: '✨ 第 15 轮更新',
+    title: '好友状态、识水果记录与全屏切水果',
+    lead: '好友在线状态、个人主页隐身、识水果记录和全屏切水果，这一轮让果园更热闹也更顺手。',
+    items: [
+      ['🟢', '<b>好友在线 / 离线</b>：好友列表里每位果友新增在线状态标记，大约每 20 秒自动刷新。'],
+      ['🕶️', '<b>个人主页隐身</b>：新增「在线状态（对好友可见）」开关。开启后好友看到你为「离线」，关闭后立即恢复在线。'],
+      ['📜', '<b>识水果记录</b>：AI识水果界面新增记录卡片，直接查看曾经识别的水果、品种、成熟度、日期和时间；每次识别后自动更新。'],
+      ['🖥️', '<b>切水果全屏</b>：切水果页面改为全屏覆盖，画布跟随屏幕比例自动铺满，保留返回、升级、余额与得分浮层。']
+    ]
+  }, {
+    build: 'build 2026-12-17-F',
     date: '2026-12-17',
     badge: '✨ 第 14 轮更新',
     title: '更新记录，随时回看',
@@ -5772,7 +5964,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     lead: '这一轮给切水果做了专门的性能优化，并在设置里加入三档画质，手机也能选最适合自己的流畅度。',
     items: [
       ['⚡', '<b>切水果专享优化</b>：Canvas 分辨率随屏幕自适应，水果 Emoji 改为预渲染图片，减少每帧发光与粒子计算，滑动切水果更顺。'],
-      ['🎚️', '<b>设置新增「切水果性能表现」</b>：流畅 / 标准 / 极致三档；流畅档优先不卡顿，极致档保留 800×1000 高清与满粒子效果，选择会自动记住。'],
+      ['🎚️', '<b>设置新增「切水果性能表现」</b>：流畅 / 标准 / 极致三档；流畅档优先不卡顿，极致档保留 800 像素宽高清与满粒子效果，选择会自动记住。'],
       ['⏸️', '<b>暂停不再空转</b>：暂停或结束时机不再重复重绘 Canvas，省电也省性能。'],
       ['🎨', '<b>游戏时隐藏背景装饰</b>：切水果时自动暂停飘落装饰动画，把手机性能留给游戏画面。']
     ]
@@ -5960,7 +6152,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !updateModal.hidden) { ev.preventDefault(); dismissUpdate(); }
     });
-    window.addEventListener('fk:data', function () { if (isLogged()) maybeShowUpdate(900); });
+    window.addEventListener('fk:data', function () { if (isLogged()) { maybeShowUpdate(900); beatUser(false); } });
     window.addEventListener('hashchange', function () { if (isLogged()) maybeShowUpdate(1400); });
     maybeShowUpdate(1400);
   }
@@ -6011,7 +6203,16 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     if (onlinePill) onlinePill.classList.add('is-offline');
     if (onlineNow && lastOnline == null) onlineNow.textContent = '—';
   }
+  var userBeatAt = 0;
+  function beatUser(force) {
+    if (!isLogged() || !window.FK || typeof window.FK.rpc !== 'function') return;
+    var now = Date.now();
+    if (!force && now - userBeatAt < 10000) return;
+    userBeatAt = now;
+    window.FK.rpc('fk_user_beat', {}).catch(function () { });
+  }
   function beatOnline() {
+    beatUser(false);
     try {
       if (!window.FK || typeof window.FK.rpc !== 'function') return;
       window.FK.rpc('fk_online_beat', { p_cid: cid }).then(function (n) {
@@ -6121,6 +6322,77 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   if (gear) gear.addEventListener('click', function () { window.setTimeout(function () { sync(current()); }, 0); });
   sync(current());
   window.FruitPerfUI = { sync: sync, current: current };
+})();
+/* SECTION: scan-history 在 AI识水果界面显示历史识别（日期 / 水果 / 品种 / 成熟度） */
+(function () {
+  'use strict';
+  var body = document.getElementById('scanHistoryBody');
+  if (!body) return;
+  var btn = document.getElementById('btnScanHistoryRefresh');
+  var loading = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function fmtDate(ms) {
+    var d = new Date(Number(ms) || 0);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function render(list) {
+    if (!list.length) {
+      body.innerHTML = '<div class="sh-empty">还没有识水果记录。<br>用上面的「选择照片」完成第一次识别，这里就会记下日期和识别结果。</div>';
+      return;
+    }
+    var kinds = {};
+    list.forEach(function (x) { if (x && x.fruit) kinds[x.fruit] = 1; });
+    body.innerHTML =
+      '<div class="si-sum sh-sum">最近 <b>' + list.length + '</b> 次识别 · 认出 <b>' + Object.keys(kinds).length + '</b> 种水果</div>' +
+      '<div class="si-list sh-list">' + list.map(function (x) {
+        var cat = [x.variety, x.ripe].filter(Boolean).join(' · ');
+        return '<div class="si-row sh-row"><b>' + esc(x.fruit || '无法确定') + '</b>' +
+          '<span class="si-cat">' + esc(cat || '—') + '</span>' +
+          '<time>' + esc(fmtDate(x.ms)) + '</time></div>';
+      }).join('') + '</div>' +
+      '<p class="sh-note">记录保存在云端，这里显示最近 200 条；与「果友与排行 → 识别记录」是同一份数据。</p>';
+  }
+  function load(showLoading) {
+    if (!window.FK || !window.FK.logged || !window.FK.logged()) {
+      body.innerHTML = '<div class="sh-empty">登录后，识水果记录会保存在这里。</div>';
+      return;
+    }
+    if (loading) return;
+    loading = true;
+    if (showLoading && !body.querySelector('.si-list')) {
+      body.innerHTML = '<div class="sh-loading">正在读取识水果记录…</div>';
+    }
+    window.FK.rpc('fk_sightings', { p_limit: 200 }).then(function (v) {
+      loading = false;
+      render(Array.isArray(v) ? v : []);
+    }).catch(function (e) {
+      loading = false;
+      body.innerHTML = '<div class="sh-error">读取识水果记录失败：' + esc((e && e.message) || '请稍后重试') + '</div>';
+    });
+  }
+  if (btn) btn.addEventListener('click', function () {
+    load(true);
+    if (typeof showToast === 'function') showToast('已刷新识水果记录');
+  });
+  window.addEventListener('fk:sighting', function () {
+    if (window.FK && window.FK.logged && window.FK.logged()) {
+      window.setTimeout(function () { load(true); }, 250);
+    }
+  });
+  var _shBaseShowView = showView;
+  showView = function (name) {
+    _shBaseShowView(name);
+    if (name === 'scan') load(true);
+  };
+  window.FruitScanHistory = { refresh: load };
 })();
   /* SECTION: start */
   syncStatus();
