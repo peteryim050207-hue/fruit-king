@@ -72,12 +72,14 @@
 
 第 16 轮新增（2026-12-18，构建 build 2026-12-18-H）：
   · 首页主菜单新增「📰 果闻」→ `#/news`：每天 18:00（北京时间）展示当日水果新闻，附往期果闻列表。
-  · 每条果闻有分类、标题、发布时间、来源、原文链接；默认无摘要，不转载全文。
-  · 免费采集：`news/fetch_news.py` 用 Google News RSS + 人民网/中国新闻网公开 RSS；
-    GitHub Actions `.github/workflows/fruit-news.yml` 每天 UTC 09:00（北京 17:00）生成 `news/daily.json`，
-    18:00 前端按 `publish_at` 展示。无需付费服务器，公开仓库 Actions 不花 AI 费用。
-  · AI 可选：默认 `NEWS_AI_SUMMARY=0`、不配 Key 即纯免费；在 GitHub repo 配 Secret `DASHSCOPE_API_KEY`
-    和 Variable `NEWS_AI_SUMMARY=auto` 后，只按标题写 ≤55 字短摘要；失败自动 `summary_mode:none`，不影响发布。
+  · 每条果闻有分类、标题、发布时间、来源、原文/来源链接；默认无摘要，不转载全文。
+  · 免费采集：Supabase Edge Function `supabase/functions/fruit-news/index.ts` 用 Google News RSS +
+    人民网/中国新闻网公开 RSS；Supabase `pg_cron` 每天 09:00 UTC（北京 17:00）调用一次，
+    写入 GitHub 的 `news/daily.json`，18:00 前端按 `publish_at` 展示。无需付费服务器，不配 AI 就没有 AI 费用。
+    另附 `news/fetch_news.py` 可手动/本地跑同一免费逻辑（支持把 Google 跳转解析成原文直链）。
+  · AI 可选：默认关闭（`NEWS_AI_SUMMARY` 未设置/0），只显示标题、来源和链接；
+    给 Supabase Edge 配 Secret `NEWS_AI_SUMMARY=auto` 后才用已有 `DASHSCOPE_API_KEY` 按标题写 ≤55 字短摘要；
+    失败/欠费自动 `summary_mode:none`，不影响发布。当前账号 2026-12-18 实测 DashScope 返回 Arrearage → 自动无摘要模式。
   · 前端 `news/daily.json`：GitHub Pages 读同源；Cloudflare 镜像优先读 GitHub Pages 绝对 URL（CORS 已确认），失败再用同源旧文件。
   · 第 16 轮更新公告 4 条，更新记录从 8 份增加到 9 份（基础版本 → 第 16 轮）。
 
@@ -101,9 +103,10 @@ index.html                    页面（所有 CSS/JS/缩略图已内联，约 3.
 cloud-config.js               公开配置：Supabase URL、anon public key、AI 函数名/显示模型
 cards/                        253 张卡图（缩略图 + 大图，约 16 MB，必须保留相对路径）
 music/                        3 首原创 BGM（mp3，约 0.8 MB）+ track-info.json，必须与页面一起上传
-news/fetch_news.py            果闻采集器（公开 RSS，可无 AI 免费运行；AI 启用在 GitHub 仓库变量/Secret 控制）
+news/fetch_news.py            可手动/本地运行的果闻采集器（公开 RSS，同 Edge Function 思路，支持直链解析）
 news/requirements.txt         可选 Google News 链接解析依赖（googlenewsdecoder==0.2.2）
-news/daily.json               每日果闻数据（GitHub Actions 生成，最多 30 天，前端按 publish_at 展示）
+news/daily.json               每日果闻数据（Supabase Edge + pg_cron 生成，最多 30 天，前端按 publish_at 展示）
+supabase/functions/fruit-news/index.ts 每日果闻采集 Edge Function（由 pg_cron 调用；写 GitHub daily.json）
 schema.sql                    第 1-7 轮基础建表/记账函数（新项目第一次要先跑）
 schema2.sql                   第 8/9 轮增量（本项目必须重跑最新版一次，已幂等）
 schema3.sql                   第 12 轮增量：在线人数表 fk_online + fk_online_beat()（anon 可执行）

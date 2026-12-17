@@ -6053,7 +6053,7 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     lead: '首页新增「果闻」板块，每天下午 6 点推荐当天水果行业新闻。优先使用免费公开来源，AI 只作为可选摘要。',
     items: [
       ['📰', '<b>果闻板块</b>：首页菜单新增「果闻」，每天 18:00 展示当日水果行业新闻精选，并可翻看往期。'],
-      ['⚡', '<b>优先免费</b>：由公开 RSS 来源和 GitHub Actions 自动更新，不依赖付费服务器，也不使用 AI 也能完整运行。'],
+      ['⚡', '<b>优先免费</b>：用公开 RSS 来源和云端定时任务自动更新，不依赖付费服务器；不使用 AI 也能完整运行。'],
       ['🤖', '<b>AI 可选降级</b>：默认只显示标题、来源和原文链接；配置 AI 后才生成简短摘要，AI 失败会自动退回无摘要版本。'],
       ['🔗', '<b>来源可查</b>：每条果闻都带来源名、发布时间和原文链接，不整篇转载，内容以原始报道为准。']
     ]
@@ -6666,13 +6666,14 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
           var sum = String(it.summary || '').trim();
           var ai = sum && cur.summary_mode === 'ai' ? '<span class="news-ai">AI摘要</span>' : '';
           var url = safeUrl(it.url);
+          var linkLabel = it.url_kind === 'source' ? '查看来源 ↗' : (it.url_kind === 'google' ? '打开链接 ↗' : '查看原文 ↗');
           return '<article class="news-item">' +
             '<div class="news-item-top"><span class="news-tag ' + cls + '">' + esc(cat) + '</span>' + ai +
             '<time>' + esc(fmtDateTime(it.published_at)) + '</time></div>' +
             '<h4 class="news-item-title">' + esc(it.title || '') + '</h4>' +
             (sum ? '<p class="news-summary">' + esc(sum) + '</p>' : '') +
             '<div class="news-foot"><span class="news-source">来源：' + esc(it.source || '公开新闻') + '</span>' +
-            (url ? '<a class="news-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>' : '') +
+            (url ? '<a class="news-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + linkLabel + '</a>' : '') +
             '</div></article>';
         }).join('');
       }
