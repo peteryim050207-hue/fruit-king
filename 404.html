@@ -1028,6 +1028,66 @@ body.fk-games-view .decor { display: none !important; }
   .perf-opt { padding: 8px 3px 7px; }
   .perf-opt small { font-size: 9px; }
 }
+/* ---------- 第 14 轮：更新记录悬浮按钮 + 全部更新报告 ---------- */
+.ach-fab.update-log-fab {
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px) + 56px);
+  background: linear-gradient(135deg, #d9f1ff, #a9d8ff);
+  border-color: #f5fbff;
+  color: #173b5c;
+  box-shadow: 0 8px 22px rgba(45,115,180,.32), 0 2px 0 rgba(255,255,255,.5) inset;
+}
+.ach-fab.update-log-fab:hover {
+  box-shadow: 0 12px 26px rgba(45,115,180,.4), 0 2px 0 rgba(255,255,255,.5) inset;
+}
+.ach-fab.update-log-fab .af-ic { filter: drop-shadow(0 2px 2px rgba(25,80,130,.18)); }
+.update-log-panel {
+  max-width: 480px; height: min(84vh, 760px); height: min(84dvh, 760px);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.update-log-panel .settings-head { flex: none; }
+.update-log-summary {
+  flex: none; margin: 10px 2px 8px; padding: 8px 11px; border-radius: 12px;
+  background: #fff6e7; border: 1px solid #f0dcbe; font-size: 11.5px; line-height: 1.55; color: #87623b;
+}
+.update-log-summary b { color: #c05e17; font-size: 13px; }
+.update-log-list {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; display: grid; gap: 10px; align-content: start;
+  padding: 2px 3px 3px 1px; scrollbar-width: thin; scrollbar-color: #e3bd88 transparent;
+}
+.update-log-list::-webkit-scrollbar { width: 6px; }
+.update-log-list::-webkit-scrollbar-thumb { background: #e3bd88; border-radius: 99px; }
+.update-report {
+  padding: 12px 12px 10px; border: 2px solid #f2dfc5; border-radius: 16px;
+  background: rgba(255,255,255,.74);
+}
+.update-report.is-latest { border-color: #ffb253; background: linear-gradient(180deg,#fffaf0,#fff5e3); }
+.ur-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ur-badge {
+  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+  background: linear-gradient(135deg,#ffbd4a,#ff8d3c); color: #472505;
+  font-size: 10px; font-weight: 900; line-height: 1.35; white-space: nowrap;
+}
+.ur-new { padding: 2px 6px; border-radius: 999px; background: #e84c4c; color: #fff; font-size: 9.5px; font-weight: 900; white-space: nowrap; }
+.ur-date { margin-left: auto; font-size: 10.5px; color: #b0926f; white-space: nowrap; }
+.ur-title { margin: 7px 0 3px; font-size: 17px; line-height: 1.35; font-weight: 900; color: #5b3312; }
+.ur-lead { margin: 0 0 7px; font-size: 11.5px; line-height: 1.65; color: #8f6e47; }
+.ur-items { display: grid; gap: 5px; }
+.ur-item { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 1.65; color: #654522; }
+.ur-item .ui-ic { flex: none; font-size: 15px; line-height: 1.3; }
+.ur-item b { color: #59310f; }
+.ur-ver { margin-top: 8px; padding-top: 7px; border-top: 1px dashed #ead6bc; text-align: right; font-size: 10px; color: #ae9272; font-family: ui-monospace, Consolas, monospace; }
+@media (max-width: 520px) {
+  .update-log-panel { height: 88vh; height: 88dvh; }
+}
+@media (max-width: 360px) {
+  .update-report { padding: 10px 10px 9px; }
+  .ur-title { font-size: 16px; }
+  .ur-item { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .update-log-fab { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1076,7 +1136,7 @@ body.fk-games-view .decor { display: none !important; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-E</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-17-F</b></span>
   </section>
 
   <nav class="menu">
@@ -1149,7 +1209,7 @@ body.fk-games-view .decor { display: none !important; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-E</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-17-F</span></p>
     </span>
   </header>
 
@@ -1492,6 +1552,11 @@ body.fk-games-view .decor { display: none !important; }
   </div>
 </div>
 
+<button class="ach-fab update-log-fab" id="updateLogFab" type="button" aria-label="打开更新记录" title="更新记录：查看全部更新报告">
+  <span class="af-ic" aria-hidden="true">📜</span>
+  <span class="af-tx">更新记录</span>
+</button>
+
 <button class="ach-fab" id="achFab" type="button" aria-label="打开成就系统（屏幕右下角）" title="成就系统：完成成就领取奖励">
   <span class="af-ic" aria-hidden="true">🏆</span>
   <span class="af-tx">成就</span>
@@ -1561,6 +1626,22 @@ body.fk-games-view .decor { display: none !important; }
     </section>
 
     <p class="settings-tip">🎼 音乐为水果大王原创 · 程序合成 · 设置自动保存在本机</p>
+  </div>
+</div>
+
+<!-- SECTION: update-log -->
+<div class="settings-modal update-log-modal" id="updateLogModal" hidden role="dialog" aria-modal="true" aria-labelledby="updateLogTitle">
+  <div class="settings-panel update-log-panel">
+    <div class="settings-head">
+      <div class="settings-head-main">
+        <span class="settings-kicker">📚 果园档案</span>
+        <h2 class="settings-title" id="updateLogTitle">更新记录</h2>
+        <p class="settings-sub">每一次果园升级，都收在这里，从新到旧慢慢翻看。</p>
+      </div>
+      <button class="settings-x" id="updateLogClose" type="button" aria-label="关闭更新记录">×</button>
+    </div>
+    <div class="update-log-summary">共 <b id="updateLogCount">0</b> 份更新报告 · 最新：<span id="updateLogLatest"></span></div>
+    <div class="update-log-list" id="updateLogList"></div>
   </div>
 </div>
 
@@ -5671,9 +5752,20 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 (function () {
   'use strict';
 
-  var CURRENT_BUILD = 'build 2026-12-17-E';
+  var CURRENT_BUILD = 'build 2026-12-17-F';
   var RELEASES = [{
     build: CURRENT_BUILD,
+    date: '2026-12-17',
+    badge: '✨ 第 14 轮更新',
+    title: '更新记录，随时回看',
+    lead: '右下角新增「更新记录」按钮，所有更新报告都收在里面。',
+    items: [
+      ['📜', '<b>更新记录按钮</b>：在右下角成就按钮上方新增「更新记录」按钮，点开即可回看所有更新报告。'],
+      ['🗂️', '<b>全部报告都存下来</b>：从基础版本到最新版本，每份更新报告的标题、日期、版本号、更新内容都按从新到旧排列保存。'],
+      ['🔔', '<b>公告与记录分开</b>：登录后仍弹出最新公告；即使勾选「不再弹出」，也随时可以点更新记录查看全部内容。']
+    ]
+  }, {
+    build: 'build 2026-12-17-E',
     date: '2026-12-17',
     badge: '✨ 第 13 轮更新',
     title: '切水果更流畅了',
@@ -5697,6 +5789,57 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       ['🍎', '<b>不是水果提示</b>：AI 识别后发现照片里不是水果，会弹出「这个不是水果」的提醒。'],
       ['🟢', '<b>实时在线人数</b>：屏幕左上角显示现在在线人数，约 20 秒自动刷新一次。'],
       ['🎵', '<b>果园 BGM</b>：保留 3 首原创轻快背景音乐与右上角设置按钮，可以随时切歌、调音量。']
+    ]
+  }, {
+    build: 'build 2026-12-17-C',
+    date: '2026-12-17',
+    badge: '✨ 第 11 轮更新',
+    title: '从 0 开始赚水果币',
+    lead: '水果币的起点重新设定，新农夫的每一枚金币都靠自己的收获。',
+    items: [
+      ['🪙', '<b>初始水果币调为 0</b>：新账号注册后从 0 币开始，不再直接送 1,000,000。'],
+      ['🔄', '<b>重置存档也回到 0</b>：重置后从零开始，已有游玩进度的账号余额不受影响。'],
+      ['🧾', '<b>服务端与前端统一</b>：数据库默认值、重置函数与页面兜底默认值都已改成 0。'],
+      ['🍉', '<b>赚币方式不变</b>：玩切水果、领取成就都能获得水果币，攒够后可用于升级树和抽卡。']
+    ]
+  }, {
+    build: 'build 2026-12-17-B',
+    date: '2026-12-17',
+    badge: '✨ 第 10 轮更新',
+    title: '果园有了自己的背景音乐',
+    lead: '3 首原创轻快 BGM 上线，还带来右上角的设置面板。',
+    items: [
+      ['🎵', '<b>3 首原创 BGM</b>：晨光果园、柠檬汽水、微风小憩，全部由程序合成，可循环播放。'],
+      ['⚙️', '<b>右上角设置按钮</b>：可开关背景音乐、切换曲目、调节音量。'],
+      ['🔊', '<b>切水果音效开关</b>：可单独开关切果、连击和倒计时提示音。'],
+      ['💾', '<b>设置自动记住</b>：音乐、音量和音效开关保存在本机，刷新后仍然保留。']
+    ]
+  }, {
+    build: 'build 2026-12-16-N',
+    date: '2026-12-16',
+    badge: '✨ 第 9 轮更新',
+    title: '云端果园大升级',
+    lead: '这一轮补齐了社交、成就、变幻卡与 AI 能力，让果园更好玩。',
+    items: [
+      ['🧠', '<b>AI 识别免配置</b>：识别大模型与「吃什么水果呢」改为服务端内置，网页无需填写 Key，直传照片即可识别。'],
+      ['👥', '<b>好友与排行榜</b>：用 6 位邀请码互相关注，查看好友列表与切水果最高分排行榜。'],
+      ['🍽️', '<b>吃什么水果呢</b>：选状态、口味和功能性，大模型推荐 3 种水果，并给出理由、份量和营养亮点。'],
+      ['📝', '<b>识别记录</b>：每次识别成功后保存水果、品种、成熟时期和时间。'],
+      ['🏆', '<b>28 项成就</b>：完成成就可领取水果币，右下角新增带角标的成就按钮。'],
+      ['🃏', '<b>29 张变幻卡</b>：不进抽卡池，只能按「同类白卡每种各 10 张」解锁。'],
+      ['📱', '<b>入口整理</b>：首页中间不再放个人主页按钮，只保留右上角头像入口。']
+    ]
+  }, {
+    build: 'build 2026-12-14-M',
+    date: '2026-12-14',
+    badge: '🌱 基础版本',
+    title: '云端果园的起点',
+    lead: '最初的一版水果大王，把认水果、玩游戏、抽卡收藏连在一起。',
+    items: [
+      ['☁️', '<b>云端账号</b>：邮箱注册登录，游戏进度保存在云端，换设备也能接着玩。'],
+      ['🔪', '<b>切水果</b>：滑动切开水果，按本局得分赚水果币。'],
+      ['🌳', '<b>升级树</b>：用水果币解锁永久强化，提升切水果收益。'],
+      ['🎁', '<b>抽卡与收藏</b>：用水果币抽水果卡牌，收集自己的果园图鉴。']
     ]
   }];
   var latest = RELEASES[0];
@@ -5729,6 +5872,12 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   var updateOk = document.getElementById('updateOk');
   var updateClose = document.getElementById('updateClose');
   var settingsUpdatesToggle = document.getElementById('settingsUpdatesToggle');
+  var updateLogModal = document.getElementById('updateLogModal');
+  var updateLogList = document.getElementById('updateLogList');
+  var updateLogCount = document.getElementById('updateLogCount');
+  var updateLogLatest = document.getElementById('updateLogLatest');
+  var updateLogFab = document.getElementById('updateLogFab');
+  var updateLogClose = document.getElementById('updateLogClose');
 
   function renderUpdate() {
     if (updateBadge) updateBadge.textContent = latest.badge;
@@ -5741,6 +5890,40 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
       }).join('');
     }
   }
+  function renderUpdateLog() {
+    if (!updateLogList) return;
+    if (updateLogCount) updateLogCount.textContent = String(RELEASES.length);
+    if (updateLogLatest) updateLogLatest.textContent = latest.badge + ' · ' + latest.date;
+    updateLogList.innerHTML = RELEASES.map(function (r, idx) {
+      var items = r.items.map(function (it) {
+        return '<div class="ur-item"><span class="ui-ic" aria-hidden="true">' + it[0] + '</span><span>' + it[1] + '</span></div>';
+      }).join('');
+      return '<article class="update-report' + (idx === 0 ? ' is-latest' : '') + '">' +
+        '<div class="ur-head"><span class="ur-badge">' + r.badge + '</span>' +
+        (idx === 0 ? '<span class="ur-new">最新</span>' : '') +
+        '<span class="ur-date">' + r.date + '</span></div>' +
+        '<h3 class="ur-title">' + r.title + '</h3>' +
+        (r.lead ? '<p class="ur-lead">' + r.lead + '</p>' : '') +
+        '<div class="ur-items">' + items + '</div>' +
+        '<div class="ur-ver">' + r.build + '</div></article>';
+    }).join('');
+  }
+  function openUpdateLog() {
+    if (!updateLogModal) return;
+    renderUpdateLog();
+    updateLogModal.hidden = false;
+    if (updateLogList) updateLogList.scrollTop = 0;
+  }
+  function closeUpdateLog() { if (updateLogModal) updateLogModal.hidden = true; }
+  if (updateLogModal) {
+    renderUpdateLog();
+    if (updateLogClose) updateLogClose.addEventListener('click', closeUpdateLog);
+    updateLogModal.addEventListener('click', function (ev) { if (ev.target === updateLogModal) closeUpdateLog(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !updateLogModal.hidden) { ev.preventDefault(); closeUpdateLog(); }
+    });
+  }
+  if (updateLogFab) updateLogFab.addEventListener('click', openUpdateLog);
   function syncUpdatesToggle() {
     if (settingsUpdatesToggle) settingsUpdatesToggle.checked = !ann.off;
   }
@@ -5889,8 +6072,17 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
   window.FruitUpdates = {
     current: CURRENT_BUILD, latest: latest, prefs: ann,
     maybeShow: maybeShowUpdate, dismiss: dismissUpdate,
+    releases: RELEASES, renderLog: renderUpdateLog, openLog: openUpdateLog, closeLog: closeUpdateLog,
     beatOnline: beatOnline, isNotFruit: isNotFruit, showNotFruit: showNotFruit
   };
+  /* 更新记录按钮跟随成就按钮：切水果 / 社交页隐藏，其余页面显示在成就按钮正上方 */
+  function syncUpdateLogFab(name) { if (updateLogFab) updateLogFab.hidden = (name === 'games' || name === 'social'); }
+  var _updatesBaseShowView = showView;
+  showView = function (name) {
+    _updatesBaseShowView(name);
+    syncUpdateLogFab(name);
+  };
+  try { syncUpdateLogFab(currentRoute()); } catch (e) { }
 })();
 /* SECTION: perf-ui 设置里的切水果性能表现三档：流畅 / 标准 / 极致
    注入位置：boot 函数内部、updates 模块之后、start 之前。 */
