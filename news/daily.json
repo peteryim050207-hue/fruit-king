@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-18T02:21:21+08:00",
+  "updated_at": "2026-12-19T17:00:01+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-19",
+      "publish_at": "2026-12-19T18:00:00+08:00",
+      "generated_at": "2026-12-19T17:00:01+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "视频丨16人两天抢收6000斤柑橘，麻阳这场助农超有温度！",
+          "summary": "",
+          "source": "湖南红网",
+          "url": "https://hn.rednet.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-17T03:09:41.000Z",
+          "category": "产业种植"
+        },
+        {
+          "title": "《柳叶刀》：水果吃太少和盐超标是膳食相关死亡主要原因 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-18T08:54:28.000Z",
+          "category": "消费健康"
+        },
+        {
+          "title": "杭州水果批发市场推荐去哪？3大集散地实测+省钱攻略+FAQ",
+          "summary": "",
+          "source": "新浪网",
+          "url": "https://k.sina.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-19T06:03:21.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "温州市超2万亩枇杷面临防冻关键期 农技专家田头送“防冻方”",
+          "summary": "",
+          "source": "温州新闻网",
+          "url": "https://news.66wz.com",
+          "url_kind": "source",
+          "published_at": "2026-12-19T01:47:38.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "山竹将大幅减产，泰国敲定2027水果出口方案！",
+          "summary": "",
+          "source": "国际果蔬报道",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-18T14:57:07.000Z",
+          "category": "进出口"
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "publish_at": "2026-12-18T02:21:21+08:00",
