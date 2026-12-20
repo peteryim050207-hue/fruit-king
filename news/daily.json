@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-19T17:00:01+08:00",
+  "updated_at": "2026-12-20T17:00:01+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-20",
+      "publish_at": "2026-12-20T18:00:00+08:00",
+      "generated_at": "2026-12-20T17:00:01+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "《柳叶刀》：水果吃太少和盐超标是膳食相关死亡主要原因 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-18T08:54:28.000Z",
+          "category": "消费健康"
+        },
+        {
+          "title": "菜市场水果新鲜吗？2026年实测揭晓：早市7-9点闭眼冲+FAQ",
+          "summary": "",
+          "source": "手机新浪网",
+          "url": "https://www.sina.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-20T01:36:05.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "水果店老板及2员工企图偷电缆 各判监14天罚1万7500令吉",
+          "summary": "",
+          "source": "马来西亚东方日报",
+          "url": "https://www.orientaldaily.com.my",
+          "url_kind": "source",
+          "published_at": "2026-12-20T08:17:00.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "新一轮雨雪马上到，恩施5万斤金秋沙糖橘还挂在树上，果农急盼搭把手",
+          "summary": "",
+          "source": "凤凰网",
+          "url": "https://news.ifeng.com",
+          "url_kind": "source",
+          "published_at": "2026-12-18T14:48:57.000Z",
+          "category": "产业种植"
+        },
+        {
+          "title": "月薪1万元包吃住、进口水果随便吃，保姆以为遇上“神仙东家”，结果白干半年倒贴8万元；警方调查：“假富婆”连水果店和肉铺老板都没放过",
+          "summary": "",
+          "source": "凤凰网",
+          "url": "https://feng.ifeng.com",
+          "url_kind": "source",
+          "published_at": "2026-12-19T03:33:50.000Z",
+          "category": "进出口"
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "publish_at": "2026-12-19T18:00:00+08:00",
