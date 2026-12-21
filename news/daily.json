@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-20T17:00:01+08:00",
+  "updated_at": "2026-12-21T17:00:02+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-21",
+      "publish_at": "2026-12-21T18:00:00+08:00",
+      "generated_at": "2026-12-21T17:00:02+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "进口额激增98%！国产柑橘冲击越南市场，低价+高端双线出击！",
+          "summary": "",
+          "source": "国际果蔬报道",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-21T04:46:42.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "瓜多尔香蕉出口将创历史新高，中国采购量增加17%",
+          "summary": "",
+          "source": "国际果蔬报道",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-21T06:00:00.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "德国2026年苹果收成低于均值；李子收成高于均值 - 新闻和统计",
+          "summary": "",
+          "source": "IndexBox",
+          "url": "https://www.indexbox.io",
+          "url_kind": "source",
+          "published_at": "2026-12-21T08:10:52.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "新一轮雨雪马上到，恩施5万斤金秋沙糖橘还挂在树上，果农急盼搭把手",
+          "summary": "",
+          "source": "腾讯新闻",
+          "url": "https://news.qq.com",
+          "url_kind": "source",
+          "published_at": "2026-12-19T07:58:10.000Z",
+          "category": "产业种植"
+        },
+        {
+          "title": "底特律水果批发价格：12月18日市场报告 - 新闻和统计",
+          "summary": "",
+          "source": "IndexBox",
+          "url": "https://www.indexbox.io",
+          "url_kind": "source",
+          "published_at": "2026-12-18T19:23:15.000Z",
+          "category": "价格行情"
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "publish_at": "2026-12-20T18:00:00+08:00",
