@@ -1246,6 +1246,44 @@ body.fk-games-view { overflow: hidden; }
   .news-day-title { font-size: 21px; }
   .news-item-title { font-size: 15px; }
 }
+/* ---------- 第 17 轮：主菜单两个界面（工具 / 游戏与卡牌） ---------- */
+.menu-tabs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 5px;
+  border-radius: 22px; background: rgba(255,255,255,.62); border: 2px solid rgba(255,255,255,.88);
+  box-shadow: 0 4px 16px rgba(200,130,60,.12); margin-bottom: 2px;
+}
+.menu-tab {
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 58px; padding: 9px 10px;
+  border: 2px solid transparent; border-radius: 16px; background: transparent; color: #7d5b39;
+  font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
+}
+.menu-tab:hover { background: rgba(255,255,255,.72); }
+.menu-tab:active { transform: scale(.98); }
+.menu-tab:focus-visible { outline: 3px solid rgba(255,148,60,.5); outline-offset: 2px; }
+.menu-tab.on {
+  color: #572d0c; border-color: #ffd08a;
+  background: linear-gradient(135deg, #fff7e6, #ffe3b0);
+  box-shadow: 0 5px 12px rgba(210,130,40,.16);
+}
+.mt-icon {
+  flex: none; width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 11px; background: rgba(255,255,255,.72); font-size: 19px; line-height: 1;
+}
+.menu-tab.on .mt-icon { background: #fff; box-shadow: 0 3px 8px rgba(200,130,50,.14); }
+.mt-body { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mt-body b { display: block; font-size: 14px; font-weight: 900; line-height: 1.35; color: inherit; white-space: nowrap; }
+.mt-body small { display: block; font-size: 10px; line-height: 1.4; color: #a18562; white-space: nowrap; }
+.menu-tab.on .mt-body small { color: #9a6932; }
+.menu-panel { display: flex; flex-direction: column; gap: 14px; }
+.menu-panel[hidden] { display: none !important; }
+@media (max-width: 360px) {
+  .menu-tabs { gap: 6px; padding: 4px; }
+  .menu-tab { gap: 6px; padding: 8px 7px; }
+  .mt-icon { width: 30px; height: 30px; font-size: 17px; }
+  .mt-body b { font-size: 13px; }
+  .mt-body small { font-size: 9px; }
+}
 </style>
 </head>
 <body>
@@ -1294,78 +1332,93 @@ body.fk-games-view { overflow: hidden; }
     <h1 class="title">水果大王</h1>
     <p class="fruit-row" aria-hidden="true">🍉 🍇 🍊 🍑 🥝</p>
     <p class="slogan">认水果、玩游戏、抽卡面，收集属于你的水果图鉴</p>
-    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-18-H</b></span>
+    <span class="ds-badge">🧠 识别引擎：视觉大模型 <b id="homeBuild">build 2026-12-23-I</b></span>
   </section>
 
-  <nav class="menu">
-    <button class="menu-item mi-ai" type="button" data-nav="scan">
-      <span class="mi-icon" aria-hidden="true">📸</span>
-      <span class="mi-body">
-        <span class="mi-title">AI识水果</span>
-        <span class="mi-desc">大模型识别 · 基础信息 · 四档成熟度</span>
-      </span>
-      <span class="badge badge-live">已开放</span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+  <nav class="menu" aria-label="主菜单">
+    <div class="menu-tabs" role="tablist" aria-label="主菜单分类">
+      <button class="menu-tab on" id="menuTabTools" type="button" role="tab" aria-selected="true" aria-controls="menuTools" data-menu-tab="tools">
+        <span class="mt-icon" aria-hidden="true">🧰</span>
+        <span class="mt-body"><b>工具</b><small>3 个实用工具</small></span>
+      </button>
+      <button class="menu-tab" id="menuTabPlay" type="button" role="tab" aria-selected="false" aria-controls="menuPlay" data-menu-tab="play">
+        <span class="mt-icon" aria-hidden="true">🎮</span>
+        <span class="mt-body"><b>游戏与卡牌</b><small>4 个玩法入口</small></span>
+      </button>
+    </div>
 
-    <button class="menu-item mi-pick" type="button" data-nav="pick">
-      <span class="mi-icon" aria-hidden="true">🍽️</span>
-      <span class="mi-body">
-        <span class="mi-title">吃什么水果呢</span>
-        <span class="mi-desc">选状态、口味和功能性 · 大模型帮你搭配</span>
-      </span>
-      <span class="badge badge-live">AI 推荐</span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+    <div class="menu-panel" id="menuTools" role="tabpanel" aria-labelledby="menuTabTools">
+      <button class="menu-item mi-news" type="button" data-nav="news">
+            <span class="mi-icon" aria-hidden="true">📰</span>
+            <span class="mi-body">
+              <span class="mi-title">果闻</span>
+              <span class="mi-desc">每天 18:00 · 当日水果新闻精选</span>
+            </span>
+            <span class="badge badge-live">每日更新</span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
 
-    <button class="menu-item mi-news" type="button" data-nav="news">
-      <span class="mi-icon" aria-hidden="true">📰</span>
-      <span class="mi-body">
-        <span class="mi-title">果闻</span>
-        <span class="mi-desc">每天 18:00 · 当日水果新闻精选</span>
-      </span>
-      <span class="badge badge-live">每日更新</span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+      <button class="menu-item mi-ai" type="button" data-nav="scan">
+            <span class="mi-icon" aria-hidden="true">📸</span>
+            <span class="mi-body">
+              <span class="mi-title">AI识水果</span>
+              <span class="mi-desc">大模型识别 · 基础信息 · 四档成熟度</span>
+            </span>
+            <span class="badge badge-live">已开放</span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
 
-    <button class="menu-item mi-game" type="button" data-nav="games">
-      <span class="mi-icon" aria-hidden="true">🔪</span>
-      <span class="mi-body">
-        <span class="mi-title">切水果</span>
-        <span class="mi-desc">滑动切开 · 连击倍率 · 赢水果币</span>
-      </span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+      <button class="menu-item mi-pick" type="button" data-nav="pick">
+            <span class="mi-icon" aria-hidden="true">🍽️</span>
+            <span class="mi-body">
+              <span class="mi-title">吃什么水果呢</span>
+              <span class="mi-desc">选状态、口味和功能性 · 大模型帮你搭配</span>
+            </span>
+            <span class="badge badge-live">AI 推荐</span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
+    </div>
 
-    <button class="menu-item mi-upg" type="button" data-nav="upgrade">
-      <span class="mi-icon" aria-hidden="true">🌳</span>
-      <span class="mi-body">
-        <span class="mi-title">切水果升级树</span>
-        <span class="mi-desc">8 条分支 · 41 项永久强化</span>
-      </span>
-      <span class="badge badge-live" id="upgBadge">0/41</span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+    <div class="menu-panel" id="menuPlay" role="tabpanel" aria-labelledby="menuTabPlay" hidden>
+      <button class="menu-item mi-game" type="button" data-nav="games">
+            <span class="mi-icon" aria-hidden="true">🔪</span>
+            <span class="mi-body">
+              <span class="mi-title">切水果</span>
+              <span class="mi-desc">滑动切开 · 连击倍率 · 赢水果币</span>
+            </span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
 
-    <button class="menu-item mi-gift" type="button" data-nav="gacha">
-      <span class="mi-icon" aria-hidden="true">🎁</span>
-      <span class="mi-body">
-        <span class="mi-title">卡面抽奖</span>
-        <span class="mi-desc">25,000 币单抽 · 225,000 币十连</span>
-      </span>
-      <span class="badge">新</span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+      <button class="menu-item mi-upg" type="button" data-nav="upgrade">
+            <span class="mi-icon" aria-hidden="true">🌳</span>
+            <span class="mi-body">
+              <span class="mi-title">切水果升级树</span>
+              <span class="mi-desc">8 条分支 · 41 项永久强化</span>
+            </span>
+            <span class="badge badge-live" id="upgBadge">0/41</span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
 
-    <button class="menu-item mi-coll" type="button" data-nav="collection">
-      <span class="mi-icon" aria-hidden="true">🃏</span>
-      <span class="mi-body">
-        <span class="mi-title">收藏集</span>
-        <span class="mi-desc">查看已获得的卡牌与收集进度</span>
-      </span>
-      <span class="badge badge-live" id="collBadge">0</span>
-      <span class="mi-arrow" aria-hidden="true">›</span>
-    </button>
+      <button class="menu-item mi-gift" type="button" data-nav="gacha">
+            <span class="mi-icon" aria-hidden="true">🎁</span>
+            <span class="mi-body">
+              <span class="mi-title">卡面抽奖</span>
+              <span class="mi-desc">25,000 币单抽 · 225,000 币十连</span>
+            </span>
+            <span class="badge">新</span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
+
+      <button class="menu-item mi-coll" type="button" data-nav="collection">
+            <span class="mi-icon" aria-hidden="true">🃏</span>
+            <span class="mi-body">
+              <span class="mi-title">收藏集</span>
+              <span class="mi-desc">查看已获得的卡牌与收集进度</span>
+            </span>
+            <span class="badge badge-live" id="collBadge">0</span>
+            <span class="mi-arrow" aria-hidden="true">›</span>
+          </button>
+    </div>
   </nav>
 
   <p class="foot">账号与进度保存在云端数据库 · 收益由服务端核定 · 内置视觉大模型已接入，打开即可识别</p>
@@ -1377,7 +1430,7 @@ body.fk-games-view { overflow: hidden; }
     <button class="btn-back" type="button" id="btnBack" aria-label="返回主界面">‹</button>
     <span class="scan-title">
       <h2>AI识水果</h2>
-      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-18-H</span></p>
+      <p>视觉大模型识别 · 基础信息 · 成熟度判定 <span id="buildTag">build 2026-12-23-I</span></p>
     </span>
   </header>
 
@@ -6044,9 +6097,21 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
 (function () {
   'use strict';
 
-  var CURRENT_BUILD = 'build 2026-12-18-H';
+  var CURRENT_BUILD = 'build 2026-12-23-I';
   var RELEASES = [{
     build: CURRENT_BUILD,
+    date: '2026-12-23',
+    badge: '✨ 第 17 轮更新',
+    title: '主菜单升级：工具 / 游戏与卡牌',
+    lead: '首页主菜单分成两个清楚的界面：工具和游戏与卡牌，找功能更直观。',
+    items: [
+      ['🧰', '<b>工具</b>：果闻、AI识水果、吃什么水果呢，三个日常实用工具集中在「工具」界面。'],
+      ['🎮', '<b>游戏与卡牌</b>：切水果、切水果升级树、卡面抽奖、收藏集，四个玩法入口集中在「游戏与卡牌」界面。'],
+      ['👆', '<b>两个标签页切换</b>：首页主菜单顶部点「工具」或「游戏与卡牌」即可切换，不用再在长菜单里上下找。'],
+      ['💾', '<b>记住上次选择</b>：会记住你上次停留的菜单界面，下次打开首页直接回到那个界面。']
+    ]
+  }, {
+    build: 'build 2026-12-18-H',
     date: '2026-12-18',
     badge: '✨ 第 16 轮更新',
     title: '果闻上线：每天 18:00 的水果新闻',
@@ -6725,6 +6790,53 @@ var items = [], halves = [], particles = [], slashes = [], blade = [], bolts = [
     getState: function () { return state; },
     visibleDays: visibleDays,
     urls: newsUrls
+  };
+})();
+/* SECTION: menu-tabs 主菜单两个界面：工具 / 游戏与卡牌 */
+(function () {
+  'use strict';
+  var tabWrap = document.querySelector ? document.querySelector('.menu-tabs') : null;
+  if (!tabWrap) return;
+  var tabs = Array.prototype.slice.call(tabWrap.querySelectorAll('.menu-tab'));
+  var panels = {
+    tools: document.getElementById('menuTools'),
+    play: document.getElementById('menuPlay')
+  };
+  if (!tabs.length || !panels.tools || !panels.play) return;
+  var KEY = 'fruitkit.menu.tab.v1';
+  var current = 'tools';
+
+  function setActive(name, save) {
+    if (!panels[name]) name = 'tools';
+    current = name;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-menu-tab') === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== name; });
+    if (save) {
+      try { window.localStorage.setItem(KEY, name); } catch (e) { }
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setActive(t.getAttribute('data-menu-tab'), true); });
+    t.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      ev.preventDefault();
+      var idx = tabs.indexOf(t);
+      var next = tabs[(idx + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      setActive(next.getAttribute('data-menu-tab'), true);
+    });
+  });
+  var saved = 'tools';
+  try { saved = window.localStorage.getItem(KEY) || 'tools'; } catch (e) { }
+  setActive(panels[saved] ? saved : 'tools', false);
+  window.FruitMenuTabs = {
+    get: function () { return current; },
+    set: function (name) { setActive(name, true); }
   };
 })();
   /* SECTION: start */
