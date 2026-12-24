@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-23T17:00:02+08:00",
+  "updated_at": "2026-12-24T17:00:01+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-24",
+      "publish_at": "2026-12-24T18:00:00+08:00",
+      "generated_at": "2026-12-24T17:00:01+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "【环球财经】墨西哥12月上半月通胀率升至4.68% 番茄价格同比上涨近168%",
+          "summary": "",
+          "source": "21财经",
+          "url": "https://m.21jingji.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T07:31:00.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "社区团购蔬菜水果怎么选最划算？2026实测：多多买菜占62%份额，3类人闭眼入+FAQ",
+          "summary": "",
+          "source": "新浪网",
+          "url": "https://www.sina.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-24T01:30:00.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "柚香飘海外！垫江300吨精品蜜柚远销欧洲",
+          "summary": "",
+          "source": "搜狐网",
+          "url": "https://m.sohu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-22T10:06:00.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "几乎“腰斩”！“水果顶流”，价格大跳水 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-23T13:17:00.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "“草莓之王”价格被打下来了 去年315元一斤，今年一斤不到90元",
+          "summary": "",
+          "source": "搜狐网",
+          "url": "https://m.sohu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T03:59:21.000Z",
+          "category": "价格行情"
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "publish_at": "2026-12-23T18:00:00+08:00",
