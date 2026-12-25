@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-24T17:00:01+08:00",
+  "updated_at": "2026-12-25T17:00:02+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-25",
+      "publish_at": "2026-12-25T18:00:00+08:00",
+      "generated_at": "2026-12-25T17:00:02+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "【环球财经】墨西哥12月上半月通胀率升至4.68% 番茄价格同比上涨近168%",
+          "summary": "",
+          "source": "21财经",
+          "url": "https://m.21jingji.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T07:31:00.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "塔州车厘子开局强劲，1月初迎来采摘高峰！",
+          "summary": "",
+          "source": "国际果蔬报道",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T15:16:55.000Z",
+          "category": "产业种植"
+        },
+        {
+          "title": "从一斤200元到最低8元，又一种贵族水果被中国人种便宜了",
+          "summary": "",
+          "source": "搜狐网",
+          "url": "https://m.sohu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T19:55:32.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "柚香飘海外！垫江300吨精品蜜柚远销欧洲",
+          "summary": "",
+          "source": "搜狐网",
+          "url": "https://m.sohu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-22T10:06:00.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "几乎“腰斩”！“水果顶流”，价格大跳水 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-23T13:17:00.000Z",
+          "category": "价格行情"
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "publish_at": "2026-12-24T18:00:00+08:00",
