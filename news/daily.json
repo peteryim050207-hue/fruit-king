@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-25T17:00:02+08:00",
+  "updated_at": "2026-12-26T17:00:02+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-26",
+      "publish_at": "2026-12-26T18:00:00+08:00",
+      "generated_at": "2026-12-26T17:00:02+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "几乎“腰斩”！“水果顶流”，价格大跳水 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-23T13:17:00.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "怀化200吨橘橙直达马来西亚！系我省首次以铁海联运全程冷链出口橘橙",
+          "summary": "",
+          "source": "华声在线",
+          "url": "https://hunan.voc.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-25T11:54:49.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "水果蔬菜团购还有活动吗？2026年社区团购3维度实测+省钱攻略+FAQ",
+          "summary": "",
+          "source": "新浪网",
+          "url": "https://k.sina.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-25T22:34:40.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "塔州车厘子开局强劲，1月初迎来采摘高峰！",
+          "summary": "",
+          "source": "国际果蔬报道",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T15:16:55.000Z",
+          "category": "产业种植"
+        },
+        {
+          "title": "【环球财经】墨西哥12月上半月通胀率升至4.68% 番茄价格同比上涨近168%",
+          "summary": "",
+          "source": "21财经",
+          "url": "https://m.21jingji.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T07:31:00.000Z",
+          "category": "价格行情"
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "publish_at": "2026-12-25T18:00:00+08:00",
