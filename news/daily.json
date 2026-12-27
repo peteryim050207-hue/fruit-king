@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-26T17:00:02+08:00",
+  "updated_at": "2026-12-27T17:00:01+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-27",
+      "publish_at": "2026-12-27T18:00:00+08:00",
+      "generated_at": "2026-12-27T17:00:01+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "2026年中国—东盟（南宁）水果交易中心冬季水果消费季暨产销对接活动举行- 中国日报网",
+          "summary": "",
+          "source": "China Daily",
+          "url": "https://gx.chinadaily.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-27T07:07:52.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "张磊上海水果店6个苹果报价2178元，单颗399元与4元一斤普通苹果对比称“一模一样”，店方明码标价合规",
+          "summary": "",
+          "source": "搜狐网",
+          "url": "https://m.sohu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-27T00:52:22.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "中国水果贵族集体跌价 蓝莓价格较高峰暴跌66.7%",
+          "summary": "",
+          "source": "e南洋",
+          "url": "https://www.enanyang.my",
+          "url_kind": "source",
+          "published_at": "2026-12-25T15:55:39.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "进口水果推荐买什么？2026年末3大爆款实测+避坑清单+FAQ",
+          "summary": "",
+          "source": "新浪财经",
+          "url": "https://cj.sina.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-26T23:13:41.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "草莓价格大跳水！广州实探：红颜草莓低至20元/斤",
+          "summary": "",
+          "source": "凤凰网",
+          "url": "https://feng.ifeng.com",
+          "url_kind": "source",
+          "published_at": "2026-12-24T10:12:53.000Z",
+          "category": "价格行情"
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "publish_at": "2026-12-26T18:00:00+08:00",
