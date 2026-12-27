@@ -145,7 +145,7 @@ supabase/config.toml          Supabase CLI 最小配置（project_id 已指向�
        cd "本目录\水果大王-云版"
        supabase login
        supabase link --project-ref tmobeywjnhfgbahbfjug
-       supabase secrets set DASHSCOPE_API_KEY="你的阿里云百炼 DashScope API Key" VISION_MODEL="qwen3-vl-plus" PICK_MODEL="qwen-plus"
+       supabase secrets set DASHSCOPE_API_KEY="你的阿里云百炼 DashScope API Key" VISION_MODEL="qwen3-vl-plus" PICK_MODEL="qwen3-vl-plus"
        supabase functions deploy fruit-ai
      说明：Secret 只需设置这一次；不要把 Key 写进 cloud-config.js 或 index.html。
      若使用其他兼容接口，可再加 Secret DASHSCOPE_BASE_URL（默认百炼 compatible-mode/v1）。
@@ -179,7 +179,7 @@ supabase/config.toml          Supabase CLI 最小配置（project_id 已指向�
 · 服务端：Supabase Edge Function 的环境变量
     DASHSCOPE_API_KEY  必填，阿里云百炼 API Key
     VISION_MODEL       可选，默认 qwen3-vl-plus（水果识别/成熟度）
-    PICK_MODEL         可选，默认 qwen-plus（吃什么水果推荐）
+    PICK_MODEL         可选，默认 qwen3-vl-plus（吃什么水果推荐；与识水果统一使用）
     DASHSCOPE_BASE_URL 可选，默认 https://dashscope.aliyuncs.com/compatible-mode/v1
     ALLOWED_ORIGIN     可选，默认 *；上线后可填你的站点域名限制跨域来源
   （SUPABASE_URL 与 SUPABASE_ANON_KEY 由 Supabase Edge Function 平台自动注入，不用另设。）

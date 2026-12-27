@@ -4,7 +4,7 @@
 
 - 从 Google News RSS 发现中文水果新闻；从人民网/中国新闻网公开 RSS 补充直链。
 - 只保存标题、来源、原文链接、发布时间、分类；不转载全文。
-- 可选：设置环境变量 DASHSCOPE_API_KEY 后，用 qwen-plus 只根据标题写短摘要；
+- 可选：设置环境变量 DASHSCOPE_API_KEY 后，用 qwen3-vl-plus 只根据标题写短摘要；
   没有 Key / 调用失败时自动退回无摘要版本，不影响当天果闻生成。
 - 每天 17:00（北京时间）由 GitHub Actions 运行；18:00 才显示当日果闻。
 - 初次/手动强制：NEWS_FORCE=1 覆盖当天；NEWS_PUBLISH_NOW=1 立即发布；
@@ -310,7 +310,7 @@ def main():
     ai_switch = os.environ.get('NEWS_AI_SUMMARY', 'auto').lower()
     if api_key and ai_switch not in ('0', 'false', 'off', 'no') and len(items):
         try:
-            model = os.environ.get('NEWS_AI_MODEL', 'qwen-plus')
+    model = os.environ.get('NEWS_AI_MODEL', 'qwen3-vl-plus')
             lines = [{'i': i, 'title': it['title'], 'source': it['source'], 'category': it['category']} for i, it in enumerate(items)]
             prompt = (
                 '下面是从公开新闻标题中选出的水果行业新闻。请只根据标题和来源，为每条写一句不超过55字的中文摘要。'
