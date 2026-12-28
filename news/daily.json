@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-27T17:00:01+08:00",
+  "updated_at": "2026-12-28T17:00:04+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-28",
+      "publish_at": "2026-12-28T18:00:00+08:00",
+      "generated_at": "2026-12-28T17:00:04+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "智利到天津，只要 23 天！3200 吨车厘子连夜靠港，凌晨就进市场，为什么能“鲜着”到北方？ - ThePaper.cn",
+          "summary": "智利到天津，只要 23 天！3200 吨车厘子连夜靠港，凌晨就进市场，为什么能“鲜着”到北方？ &nbsp;&nbsp; ThePaper.cn",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-28T00:31:17.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "2026年中国—东盟（南宁）水果交易中心冬季水果消费季暨产销对接活动举行- 中国日报网",
+          "summary": "",
+          "source": "China Daily",
+          "url": "https://gx.chinadaily.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-27T07:07:52.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "国家级认证+2！顺义红薯、以食为先水果番茄双双入选",
+          "summary": "",
+          "source": "北京日报",
+          "url": "https://mobile.bjd.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-28T06:51:37.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "价格大跳水！从一斤200元到最低8元，又一贵族水果被中国种便宜了",
+          "summary": "",
+          "source": "搜狐网",
+          "url": "https://m.sohu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-27T16:47:19.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "澳洲跨州自驾不能随便带水果 违规最高罚款逾400澳元",
+          "summary": "",
+          "source": "澳洲",
+          "url": "https://vct.news",
+          "url_kind": "source",
+          "published_at": "2026-12-27T21:23:11.000Z",
+          "category": "行业动态"
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "publish_at": "2026-12-27T18:00:00+08:00",
