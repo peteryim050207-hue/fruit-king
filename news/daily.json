@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-28T17:00:04+08:00",
+  "updated_at": "2026-12-29T17:00:01+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2026-12-29",
+      "publish_at": "2026-12-29T18:00:00+08:00",
+      "generated_at": "2026-12-29T17:00:01+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "日销超百万杯！草莓一降价，奶茶店先疯了 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-28T22:28:00.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "智利到天津，只要 23 天！3200 吨车厘子连夜靠港，凌晨就进市场，为什么能“鲜着”到北方？ - ThePaper.cn",
+          "summary": "智利到天津，只要 23 天！3200 吨车厘子连夜靠港，凌晨就进市场，为什么能“鲜着”到北方？ &nbsp;&nbsp; ThePaper.cn",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-28T00:31:17.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "2026年中国—东盟（南宁）水果交易中心冬季水果消费季暨产销对接活动举行- 中国日报网",
+          "summary": "",
+          "source": "China Daily",
+          "url": "https://gx.chinadaily.com.cn",
+          "url_kind": "source",
+          "published_at": "2026-12-27T07:07:52.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "国产蓝莓产量逼近148万吨，品种合规如何破局？",
+          "summary": "",
+          "source": "国际果蔬报道",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-28T06:34:37.000Z",
+          "category": "新品种·科技"
+        },
+        {
+          "title": "J级批发价低至10元/斤 车厘子价格节前“大跳水”",
+          "summary": "",
+          "source": "温州新闻网",
+          "url": "https://finance.66wz.com",
+          "url_kind": "source",
+          "published_at": "2026-12-29T00:51:22.000Z",
+          "category": "价格行情"
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "publish_at": "2026-12-28T18:00:00+08:00",
