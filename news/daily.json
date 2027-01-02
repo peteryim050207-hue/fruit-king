@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:44:29+08:00",
+  "updated_at": "2027-01-02T19:44:36+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -547,8 +547,8 @@
           "title": "“草莓之王”价格被打下来了 去年315元一斤，今年一斤不到90元",
           "summary": "",
           "source": "搜狐网",
-          "url": "https://m.sohu.com",
-          "url_kind": "source",
+          "url": "https://feng.ifeng.com/c/8z77NQg1poB",
+          "url_kind": "article",
           "published_at": "2026-12-24T03:59:21.000Z",
           "category": "价格行情"
         }
