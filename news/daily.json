@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:44:44+08:00",
+  "updated_at": "2027-01-02T19:44:47+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -593,8 +593,8 @@
           "title": "去年315元一斤的黑草莓，今年88元：“草莓之王”的价格被打下来了",
           "summary": "",
           "source": "紫牛新闻",
-          "url": "https://www.yzwb.net",
-          "url_kind": "source",
+          "url": "https://wap.yzwb.net/news_details.html?id=5029666",
+          "url_kind": "article",
           "published_at": "2026-12-22T07:54:00.000Z",
           "category": "价格行情"
         },
@@ -621,8 +621,8 @@
           "title": "去年315元一斤的黑草莓，今年88元：“草莓之王”的价格被打下来了",
           "summary": "",
           "source": "紫牛新闻",
-          "url": "https://www.yzwb.net",
-          "url_kind": "source",
+          "url": "https://wap.yzwb.net/news_details.html?id=5029666",
+          "url_kind": "article",
           "published_at": "2026-12-22T07:54:00.000Z",
           "category": "价格行情"
         },
