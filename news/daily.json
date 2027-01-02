@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:40:29+08:00",
+  "updated_at": "2027-01-02T19:42:07+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -89,8 +89,8 @@
           "title": "马来西亚年底榴莲产量骤降超80%，部分果园近乎绝收！",
           "summary": "",
           "source": "国际果蔬",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
+          "url": "https://m.guojiguoshu.com/article/11577",
+          "url_kind": "article",
           "published_at": "2026-12-30T09:37:55.000Z",
           "category": "产业种植"
         },
@@ -144,8 +144,8 @@
           "title": "马来西亚年底榴莲产量骤降超80%，部分果园近乎绝收！",
           "summary": "",
           "source": "国际果蔬报道",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
+          "url": "https://m.guojiguoshu.com/article/11577",
+          "url_kind": "article",
           "published_at": "2026-12-30T09:37:55.000Z",
           "category": "产业种植"
         },
