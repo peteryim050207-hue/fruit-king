@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:44:36+08:00",
+  "updated_at": "2027-01-02T19:44:44+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -584,8 +584,8 @@
           "title": "物价超低，鲜花不断，水果自由！去这座宝藏小城，过20℃温暖冬天",
           "summary": "",
           "source": "36Kr",
-          "url": "https://m.36kr.com",
-          "url_kind": "source",
+          "url": "https://m.36kr.com/p/4124304834728197",
+          "url_kind": "article",
           "published_at": "2026-12-22T14:21:00.000Z",
           "category": "行业动态"
         },
