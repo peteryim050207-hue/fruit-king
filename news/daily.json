@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:42:49+08:00",
+  "updated_at": "2027-01-02T19:43:10+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -217,8 +217,8 @@
           "title": "J级批发价低至10元/斤 车厘子价格节前“大跳水”",
           "summary": "",
           "source": "温州新闻网",
-          "url": "https://finance.66wz.com",
-          "url_kind": "source",
+          "url": "https://finance.66wz.com/system/2026/12/29/105896479.shtml",
+          "url_kind": "article",
           "published_at": "2026-12-29T00:51:22.000Z",
           "category": "价格行情"
         }
@@ -272,8 +272,8 @@
           "title": "J级批发价低至10元/斤 车厘子价格节前“大跳水”",
           "summary": "",
           "source": "温州新闻网",
-          "url": "https://finance.66wz.com",
-          "url_kind": "source",
+          "url": "https://finance.66wz.com/system/2026/12/29/105896479.shtml",
+          "url_kind": "article",
           "published_at": "2026-12-29T00:51:22.000Z",
           "category": "价格行情"
         }
