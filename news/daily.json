@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:45:47+08:00",
+  "updated_at": "2027-01-02T19:46:11+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -813,8 +813,8 @@
           "title": "温州市超2万亩枇杷面临防冻关键期 农技专家田头送“防冻方”",
           "summary": "",
           "source": "温州新闻网",
-          "url": "https://news.66wz.com",
-          "url_kind": "source",
+          "url": "https://news.66wz.com/system/2026/12/19/105892571.shtml",
+          "url_kind": "article",
           "published_at": "2026-12-19T01:47:38.000Z",
           "category": "行业动态"
         },
