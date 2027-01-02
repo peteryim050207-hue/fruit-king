@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:47:34+08:00",
+  "updated_at": "2027-01-02T19:47:54+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -520,8 +520,8 @@
           "title": "社区团购蔬菜水果怎么选最划算？2026实测：多多买菜占62%份额，3类人闭眼入+FAQ",
           "summary": "",
           "source": "新浪网",
-          "url": "https://www.sina.cn",
-          "url_kind": "source",
+          "url": "https://www.sina.cn/news/article/comos_nkfevhr7110715.html",
+          "url_kind": "article",
           "published_at": "2026-12-24T01:30:00.000Z",
           "category": "行业动态"
         },
