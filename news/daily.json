@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:56+08:00",
+  "updated_at": "2027-01-02T19:44:20+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -437,8 +437,8 @@
           "title": "【环球财经】墨西哥12月上半月通胀率升至4.68% 番茄价格同比上涨近168%",
           "summary": "",
           "source": "21财经",
-          "url": "https://m.21jingji.com",
-          "url_kind": "source",
+          "url": "https://m.21jingji.com/article/20261224/herald/9c0afa517a962aac1cf952cdb0ad93c0.html",
+          "url_kind": "article",
           "published_at": "2026-12-24T07:31:00.000Z",
           "category": "价格行情"
         }
@@ -456,8 +456,8 @@
           "title": "【环球财经】墨西哥12月上半月通胀率升至4.68% 番茄价格同比上涨近168%",
           "summary": "",
           "source": "21财经",
-          "url": "https://m.21jingji.com",
-          "url_kind": "source",
+          "url": "https://m.21jingji.com/article/20261224/herald/9c0afa517a962aac1cf952cdb0ad93c0.html",
+          "url_kind": "article",
           "published_at": "2026-12-24T07:31:00.000Z",
           "category": "价格行情"
         },
@@ -511,8 +511,8 @@
           "title": "【环球财经】墨西哥12月上半月通胀率升至4.68% 番茄价格同比上涨近168%",
           "summary": "",
           "source": "21财经",
-          "url": "https://m.21jingji.com",
-          "url_kind": "source",
+          "url": "https://m.21jingji.com/article/20261224/herald/9c0afa517a962aac1cf952cdb0ad93c0.html",
+          "url_kind": "article",
           "published_at": "2026-12-24T07:31:00.000Z",
           "category": "价格行情"
         },
