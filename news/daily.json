@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:28+08:00",
+  "updated_at": "2027-01-02T19:43:36+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -355,8 +355,8 @@
           "title": "张磊上海水果店6个苹果报价2178元，单颗399元与4元一斤普通苹果对比称“一模一样”，店方明码标价合规",
           "summary": "",
           "source": "搜狐网",
-          "url": "https://m.sohu.com",
-          "url_kind": "source",
+          "url": "https://m.sohu.com/a/1120078025_122476682?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "url_kind": "article",
           "published_at": "2026-12-27T00:52:22.000Z",
           "category": "行业动态"
         },
