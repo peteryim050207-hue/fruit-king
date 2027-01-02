@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:40:04+08:00",
+  "updated_at": "2027-01-02T19:40:29+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -71,8 +71,8 @@
           "title": "[中国三农报道]湖南长沙 国产加进口 市场水果日均交易量约1.2万吨",
           "summary": "",
           "source": "CCTV节目官网",
-          "url": "https://tv.cctv.com",
-          "url_kind": "source",
+          "url": "https://tv.cctv.com/2026/12/30/VIDERoYvHOQgknzolaFSZUlw261230.shtml",
+          "url_kind": "article",
           "published_at": "2026-12-30T10:55:00.000Z",
           "category": "价格行情"
         },
