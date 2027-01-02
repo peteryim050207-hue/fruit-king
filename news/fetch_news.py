@@ -284,8 +284,9 @@ def main():
                         return u
             except Exception as e:
                 print('decode link fail:', type(e).__name__, str(e)[:120])
-        # 不用 news.google.com 当原文链接：国内直连可能打不开，退回来源主页
-        return c.get('source_url') or ''
+        # 不用 news.google.com 当原文链接；也不退回媒体主页。
+        # 无法解析成具体新闻稿的条目由调用处跳过，避免“查看原文”只打开来源首页。
+        return ''
 
     items = []
     for c in selected:
@@ -297,6 +298,7 @@ def main():
             'summary': c.get('summary') or '',
             'source': c['source'],
             'url': url,
+            'url_kind': 'article',
             'published_at': c.get('published_at') or '',
             'category': c.get('category') or '行业动态',
         })

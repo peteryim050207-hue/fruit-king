@@ -1,4 +1,4 @@
-水果大王 · 云版部署与使用说明（第 9-17 轮 · 更新 2026-12-23）
+水果大王 · 云版部署与使用说明（第 9-17 轮 · 更新 2027-01-02）
 ================================================================
 
 这一版在上一版（云账号 + 切水果 + 升级树 + 抽卡收藏）的基础上，完成了用户列的 8 项：
@@ -72,7 +72,7 @@
 
 第 16 轮新增（2026-12-18，构建 build 2026-12-18-H）：
   · 首页主菜单新增「📰 果闻」→ `#/news`：每天 18:00（北京时间）展示当日水果新闻，附往期果闻列表。
-  · 每条果闻有分类、标题、发布时间、来源、原文/来源链接；默认无摘要，不转载全文。
+  · 每条果闻有分类、标题、发布时间、来源、具体新闻稿链接；默认无摘要，不转载全文。
   · 免费采集：Supabase Edge Function `supabase/functions/fruit-news/index.ts` 用 Google News RSS +
     人民网/中国新闻网公开 RSS；Supabase `pg_cron` 每天 09:00 UTC（北京 17:00）调用一次，
     写入 GitHub 的 `news/daily.json`，18:00 前端按 `publish_at` 展示。无需付费服务器，不配 AI 就没有 AI 费用。
@@ -89,6 +89,20 @@
   · 游戏与卡牌界面（初始隐藏）：切水果、切水果升级树、卡面抽奖、收藏集（`#menuPlay`，顺序 games / upgrade / gacha / collection）。
   · 点标签或左右方向键切换；localStorage `fruitkit.menu.tab.v1` 记住上次选择（刷新后保留）。
   · 第 17 轮更新公告 4 条；更新记录从 9 份增加到 10 份（基础版本 → 第 17 轮）。
+
+2027-01-02 果闻链接修复（不改变页面构建号）：
+  · Google News RSS 的 link 是跳转链接。旧版直接用了 RSS 的 source url（媒体主页），导致点“查看来源”只到首页。
+  · 新增 `supabase/functions/fruit-news/google-news-url.js`：按 Google News 公开的文章页签名 + batchexecute
+    协议解析出具体新闻稿 URL；发布时 `url_kind` 统一为 `article`，前端显示“查看原文”。
+  · 解析失败的条目会跳过并从候选中补位，不再回退媒体主页；有效条目少于 3 条时保留旧数据，不写坏数据。
+  · `fruit-news` 增加需 `x-news-cron` 的修复模式：`{repair_links:true, repair_date, repair_limit, repair_titles}`，
+    可按标题搜索并修复历史 `news/daily.json` 中旧的 `url_kind:'source'` 条目。
+  · 同时修复 `norm()` 去重键：原 `\W` 正则会把中文全部删掉，改为 Unicode 字母/数字归一化。
+  · 测试：`test-news-link-resolver.mjs` 16 项 + `test-news-build.mjs` 12 项全部通过（离线，不调用 AI）。
+  · `news/fetch_news.py` 手动脚本同步：解析失败不退回媒体主页，输出 `url_kind:'article'`。
+  · 最终归档：16 天共 63 条，全部 `url_kind:'article'`；清理前已有 59 条为原文直链
+    （今日重建 5 条 + 历史修复 54 条），12-18 再恢复最初 Python 种子的 5 条原文直链（净增 4 条）；
+    另有 17 条无法再定位原稿的旧条目已从公开归档移除。
 
 页面构建号：build 2026-12-23-I
 
