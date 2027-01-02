@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:42:07+08:00",
+  "updated_at": "2027-01-02T19:42:31+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -98,8 +98,8 @@
           "title": "亚美尼亚出口约80,800吨水果和蔬菜",
           "summary": "",
           "source": "Armenpress",
-          "url": "https://armenpress.am",
-          "url_kind": "source",
+          "url": "https://armenpress.am/zh/article/1269570",
+          "url_kind": "article",
           "published_at": "2026-12-29T15:27:00.000Z",
           "category": "进出口"
         },
@@ -153,8 +153,8 @@
           "title": "亚美尼亚出口约80,800吨水果和蔬菜",
           "summary": "",
           "source": "Armenpress",
-          "url": "https://armenpress.am",
-          "url_kind": "source",
+          "url": "https://armenpress.am/zh/article/1269570",
+          "url_kind": "article",
           "published_at": "2026-12-29T15:27:00.000Z",
           "category": "进出口"
         },
@@ -199,8 +199,8 @@
           "title": "亚美尼亚出口约80,800吨水果和蔬菜",
           "summary": "",
           "source": "Armenpress",
-          "url": "https://armenpress.am",
-          "url_kind": "source",
+          "url": "https://armenpress.am/zh/article/1269570",
+          "url_kind": "article",
           "published_at": "2026-12-29T15:27:00.000Z",
           "category": "进出口"
         },
