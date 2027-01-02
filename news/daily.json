@@ -1,9 +1,64 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-01T17:00:02+08:00",
+  "updated_at": "2027-01-02T17:00:02+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
+    {
+      "date": "2027-01-02",
+      "publish_at": "2027-01-02T18:00:00+08:00",
+      "generated_at": "2027-01-02T17:00:02+08:00",
+      "title": "今日果闻",
+      "lead": "为你精选 5 条水果行业动态",
+      "summary_mode": "none",
+      "items": [
+        {
+          "title": "[中国三农报道]湖南长沙 国产加进口 市场水果日均交易量约1.2万吨",
+          "summary": "",
+          "source": "CCTV节目官网",
+          "url": "https://tv.cctv.com",
+          "url_kind": "source",
+          "published_at": "2026-12-30T10:55:00.000Z",
+          "category": "价格行情"
+        },
+        {
+          "title": "柑橘飘香！威宁冬日甜度加一 - ThePaper.cn",
+          "summary": "",
+          "source": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "url_kind": "source",
+          "published_at": "2027-01-01T09:49:18.000Z",
+          "category": "行业动态"
+        },
+        {
+          "title": "499个樱桃番茄品种集中亮相",
+          "summary": "",
+          "source": "茂名网",
+          "url": "https://www.mm111.net",
+          "url_kind": "source",
+          "published_at": "2026-12-31T01:07:00.000Z",
+          "category": "新品种·科技"
+        },
+        {
+          "title": "进口水果推荐怎么选不踩坑？3个维度说清榴莲山竹奇异果的门道+FAQ",
+          "summary": "",
+          "source": "新浪网",
+          "url": "https://www.sina.cn",
+          "url_kind": "source",
+          "published_at": "2027-01-01T03:30:14.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "马来西亚年底榴莲产量骤降超80%，部分果园近乎绝收！",
+          "summary": "",
+          "source": "国际果蔬",
+          "url": "https://m.guojiguoshu.com",
+          "url_kind": "source",
+          "published_at": "2026-12-30T09:37:55.000Z",
+          "category": "产业种植"
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "publish_at": "2027-01-01T18:00:00+08:00",
