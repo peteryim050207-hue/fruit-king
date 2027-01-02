@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:42:36+08:00",
+  "updated_at": "2027-01-02T19:42:41+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -135,8 +135,8 @@
           "title": "车厘子整件价格降至78元 ：价格明显下跌，几乎人人带走一件车厘子。",
           "summary": "",
           "source": "搜狐网",
-          "url": "https://m.sohu.com",
-          "url_kind": "source",
+          "url": "https://m.sohu.com/a/1122036701_121019331/?pvid=000115_3w_a",
+          "url_kind": "article",
           "published_at": "2026-12-30T14:28:44.000Z",
           "category": "价格行情"
         },
