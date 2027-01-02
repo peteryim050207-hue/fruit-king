@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:44:47+08:00",
+  "updated_at": "2027-01-02T19:45:28+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -703,8 +703,8 @@
           "title": "新一轮雨雪马上到，恩施5万斤金秋沙糖橘还挂在树上，果农急盼搭把手",
           "summary": "",
           "source": "腾讯新闻",
-          "url": "https://news.qq.com",
-          "url_kind": "source",
+          "url": "https://news.ifeng.com/c/8yz6Xbu0izQ",
+          "url_kind": "article",
           "published_at": "2026-12-19T07:58:10.000Z",
           "category": "产业种植"
         },
@@ -758,8 +758,8 @@
           "title": "新一轮雨雪马上到，恩施5万斤金秋沙糖橘还挂在树上，果农急盼搭把手",
           "summary": "",
           "source": "凤凰网",
-          "url": "https://news.ifeng.com",
-          "url_kind": "source",
+          "url": "https://news.ifeng.com/c/8yz6Xbu0izQ",
+          "url_kind": "article",
           "published_at": "2026-12-18T14:48:57.000Z",
           "category": "产业种植"
         },
