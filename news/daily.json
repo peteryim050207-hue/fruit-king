@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:47+08:00",
+  "updated_at": "2027-01-02T19:43:51+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -401,8 +401,8 @@
           "title": "几乎“腰斩”！“水果顶流”，价格大跳水 - ThePaper.cn",
           "summary": "",
           "source": "澎湃新闻",
-          "url": "https://www.thepaper.cn",
-          "url_kind": "source",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34771720",
+          "url_kind": "article",
           "published_at": "2026-12-23T13:17:00.000Z",
           "category": "价格行情"
         },
@@ -492,8 +492,8 @@
           "title": "几乎“腰斩”！“水果顶流”，价格大跳水 - ThePaper.cn",
           "summary": "",
           "source": "澎湃新闻",
-          "url": "https://www.thepaper.cn",
-          "url_kind": "source",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34771720",
+          "url_kind": "article",
           "published_at": "2026-12-23T13:17:00.000Z",
           "category": "价格行情"
         }
@@ -538,8 +538,8 @@
           "title": "几乎“腰斩”！“水果顶流”，价格大跳水 - ThePaper.cn",
           "summary": "",
           "source": "澎湃新闻",
-          "url": "https://www.thepaper.cn",
-          "url_kind": "source",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34771720",
+          "url_kind": "article",
           "published_at": "2026-12-23T13:17:00.000Z",
           "category": "价格行情"
         },
