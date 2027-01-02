@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:47:25+08:00",
+  "updated_at": "2027-01-02T19:47:34+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -309,8 +309,8 @@
           "title": "国家级认证+2！顺义红薯、以食为先水果番茄双双入选",
           "summary": "",
           "source": "北京日报",
-          "url": "https://mobile.bjd.com.cn",
-          "url_kind": "source",
+          "url": "https://xinwen.bjd.com.cn/content/s6b3206f0d5de4aef011e06b5.html",
+          "url_kind": "article",
           "published_at": "2026-12-28T06:51:37.000Z",
           "category": "行业动态"
         },
