@@ -312,7 +312,7 @@ def main():
     ai_switch = os.environ.get('NEWS_AI_SUMMARY', 'auto').lower()
     if api_key and ai_switch not in ('0', 'false', 'off', 'no') and len(items):
         try:
-    model = os.environ.get('NEWS_AI_MODEL', 'qwen3-vl-plus')
+            model = os.environ.get('NEWS_AI_MODEL', 'qwen3-vl-plus')
             lines = [{'i': i, 'title': it['title'], 'source': it['source'], 'category': it['category']} for i, it in enumerate(items)]
             prompt = (
                 '下面是从公开新闻标题中选出的水果行业新闻。请只根据标题和来源，为每条写一句不超过55字的中文摘要。'
