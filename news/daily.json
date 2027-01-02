@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:15+08:00",
+  "updated_at": "2027-01-02T19:43:20+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -263,8 +263,8 @@
           "title": "国产蓝莓产量逼近148万吨，品种合规如何破局？",
           "summary": "",
           "source": "国际果蔬报道",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
+          "url": "https://m.guojiguoshu.com/article/11575",
+          "url_kind": "article",
           "published_at": "2026-12-28T06:34:37.000Z",
           "category": "新品种·科技"
         },
