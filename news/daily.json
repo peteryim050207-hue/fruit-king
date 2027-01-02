@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:48:13+08:00",
+  "updated_at": "2027-01-02T19:48:17+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -657,8 +657,8 @@
           "title": "进口额激增98%！国产柑橘冲击越南市场，低价+高端双线出击！",
           "summary": "",
           "source": "国际果蔬报道",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
+          "url": "https://m.guojiguoshu.com/article/11554",
+          "url_kind": "article",
           "published_at": "2026-12-21T12:00:00.000Z",
           "category": "价格行情"
         }
@@ -676,8 +676,8 @@
           "title": "进口额激增98%！国产柑橘冲击越南市场，低价+高端双线出击！",
           "summary": "",
           "source": "国际果蔬报道",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
+          "url": "https://m.guojiguoshu.com/article/11554",
+          "url_kind": "article",
           "published_at": "2026-12-21T04:46:42.000Z",
           "category": "价格行情"
         },
