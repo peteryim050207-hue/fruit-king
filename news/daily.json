@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:48:17+08:00",
+  "updated_at": "2027-01-02T19:48:35+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -740,8 +740,8 @@
           "title": "菜市场水果新鲜吗？2026年实测揭晓：早市7-9点闭眼冲+FAQ",
           "summary": "",
           "source": "手机新浪网",
-          "url": "https://www.sina.cn",
-          "url_kind": "source",
+          "url": "https://www.sina.cn/news/article/comos_nketuwe3710388.html",
+          "url_kind": "article",
           "published_at": "2026-12-20T01:36:05.000Z",
           "category": "价格行情"
         },
