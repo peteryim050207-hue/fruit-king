@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:20+08:00",
+  "updated_at": "2027-01-02T19:43:28+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -318,8 +318,8 @@
           "title": "价格大跳水！从一斤200元到最低8元，又一贵族水果被中国种便宜了",
           "summary": "",
           "source": "搜狐网",
-          "url": "https://m.sohu.com",
-          "url_kind": "source",
+          "url": "https://m.sohu.com/a/1120599417_122543305?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "url_kind": "article",
           "published_at": "2026-12-27T16:47:19.000Z",
           "category": "价格行情"
         },
