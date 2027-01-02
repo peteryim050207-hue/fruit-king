@@ -1,61 +1,61 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T17:00:02+08:00",
+  "updated_at": "2027-01-02T19:39:40+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
       "date": "2027-01-02",
-      "publish_at": "2027-01-02T18:00:00+08:00",
-      "generated_at": "2027-01-02T17:00:02+08:00",
+      "publish_at": "2027-01-02T19:39:40+08:00",
+      "generated_at": "2027-01-02T19:39:40+08:00",
       "title": "今日果闻",
       "lead": "为你精选 5 条水果行业动态",
       "summary_mode": "none",
       "items": [
         {
-          "title": "[中国三农报道]湖南长沙 国产加进口 市场水果日均交易量约1.2万吨",
+          "title": "保亭热带百果园产业融合基地项目建设稳步推进",
           "summary": "",
-          "source": "CCTV节目官网",
-          "url": "https://tv.cctv.com",
-          "url_kind": "source",
-          "published_at": "2026-12-30T10:55:00.000Z",
-          "category": "价格行情"
+          "source": "中国新闻网",
+          "url": "https://www.hi.chinanews.com.cn/hnnew/2027-01-02/751320.html",
+          "url_kind": "article",
+          "published_at": "2027-01-02T06:34:00.000Z",
+          "category": "产业种植"
         },
         {
           "title": "柑橘飘香！威宁冬日甜度加一 - ThePaper.cn",
-          "summary": "",
+          "summary": "柑橘飘香！威宁冬日甜度加一 &nbsp;&nbsp; ThePaper.cn",
           "source": "澎湃新闻",
-          "url": "https://www.thepaper.cn",
-          "url_kind": "source",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34834300",
+          "url_kind": "article",
           "published_at": "2027-01-01T09:49:18.000Z",
           "category": "行业动态"
+        },
+        {
+          "title": "跨年经济观察·从账本看变化丨尝鲜不再难 进口水果品种多",
+          "summary": "",
+          "source": "央广网",
+          "url": "https://www.cnr.cn/jingji/jjgd/20261231/t20261231_527921339.shtml",
+          "url_kind": "article",
+          "published_at": "2026-12-31T04:06:00.000Z",
+          "category": "进出口"
+        },
+        {
+          "title": "车厘子自由来了，但低价多是普通果，买的时候得留个心眼|智利车厘子|价格_新浪新闻",
+          "summary": "",
+          "source": "新浪网",
+          "url": "https://www.sina.cn/news/detail/5382959687271628.html",
+          "url_kind": "article",
+          "published_at": "2027-01-02T09:11:00.000Z",
+          "category": "价格行情"
         },
         {
           "title": "499个樱桃番茄品种集中亮相",
           "summary": "",
           "source": "茂名网",
-          "url": "https://www.mm111.net",
-          "url_kind": "source",
+          "url": "https://www.mm111.net/2026/12/31/991608755.html",
+          "url_kind": "article",
           "published_at": "2026-12-31T01:07:00.000Z",
           "category": "新品种·科技"
-        },
-        {
-          "title": "进口水果推荐怎么选不踩坑？3个维度说清榴莲山竹奇异果的门道+FAQ",
-          "summary": "",
-          "source": "新浪网",
-          "url": "https://www.sina.cn",
-          "url_kind": "source",
-          "published_at": "2027-01-01T03:30:14.000Z",
-          "category": "进出口"
-        },
-        {
-          "title": "马来西亚年底榴莲产量骤降超80%，部分果园近乎绝收！",
-          "summary": "",
-          "source": "国际果蔬",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
-          "published_at": "2026-12-30T09:37:55.000Z",
-          "category": "产业种植"
         }
       ]
     },
