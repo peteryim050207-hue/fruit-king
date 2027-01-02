@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:36+08:00",
+  "updated_at": "2027-01-02T19:43:40+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -364,8 +364,8 @@
           "title": "中国水果贵族集体跌价 蓝莓价格较高峰暴跌66.7%",
           "summary": "",
           "source": "e南洋",
-          "url": "https://www.enanyang.my",
-          "url_kind": "source",
+          "url": "https://www.enanyang.my/news/20261225/Finance/1497199",
+          "url_kind": "article",
           "published_at": "2026-12-25T15:55:39.000Z",
           "category": "价格行情"
         },
