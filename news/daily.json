@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:44:20+08:00",
+  "updated_at": "2027-01-02T19:44:24+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -474,8 +474,8 @@
           "title": "从一斤200元到最低8元，又一种贵族水果被中国人种便宜了",
           "summary": "",
           "source": "搜狐网",
-          "url": "https://m.sohu.com",
-          "url_kind": "source",
+          "url": "https://news.qq.com/rain/a/20261208A07PKM00",
+          "url_kind": "article",
           "published_at": "2026-12-24T19:55:32.000Z",
           "category": "行业动态"
         },
