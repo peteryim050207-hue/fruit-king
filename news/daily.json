@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:46:19+08:00",
+  "updated_at": "2027-01-02T19:47:25+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -80,8 +80,8 @@
           "title": "社区团购水果蔬菜质量真的不如超市吗？3个维度实测说清+FAQ",
           "summary": "",
           "source": "新浪网",
-          "url": "https://www.sina.cn",
-          "url_kind": "source",
+          "url": "https://www.sina.cn/gc/article/nkhcakr5601044.html",
+          "url_kind": "article",
           "published_at": "2027-01-01T03:00:14.000Z",
           "category": "行业动态"
         },
