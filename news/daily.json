@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:42:41+08:00",
+  "updated_at": "2027-01-02T19:42:45+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -162,8 +162,8 @@
           "title": "智利车厘子出口进度达93%，中国市场迎来关键销售期",
           "summary": "",
           "source": "国际果蔬报道",
-          "url": "https://m.guojiguoshu.com",
-          "url_kind": "source",
+          "url": "https://m.guojiguoshu.com/article/11583",
+          "url_kind": "article",
           "published_at": "2026-12-30T09:37:55.000Z",
           "category": "价格行情"
         }
