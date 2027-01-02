@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:45:28+08:00",
+  "updated_at": "2027-01-02T19:45:42+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -749,8 +749,8 @@
           "title": "水果店老板及2员工企图偷电缆 各判监14天罚1万7500令吉",
           "summary": "",
           "source": "马来西亚东方日报",
-          "url": "https://www.orientaldaily.com.my",
-          "url_kind": "source",
+          "url": "https://www.orientaldaily.com.my/news/society/2026/12/20/871745",
+          "url_kind": "article",
           "published_at": "2026-12-20T08:17:00.000Z",
           "category": "行业动态"
         },
