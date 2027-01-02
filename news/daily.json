@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:47:54+08:00",
+  "updated_at": "2027-01-02T19:48:13+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -648,8 +648,8 @@
           "title": "桃子采摘园推荐哪家强？金山吕巷3大桃园实测，附采摘月历+FAQ",
           "summary": "",
           "source": "手机新浪网",
-          "url": "https://www.sina.cn",
-          "url_kind": "source",
+          "url": "https://www.sina.cn/gc/article/nkevtph3149557.html",
+          "url_kind": "article",
           "published_at": "2026-12-21T00:36:13.000Z",
           "category": "产业种植"
         },
