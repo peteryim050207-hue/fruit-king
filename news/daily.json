@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:43:40+08:00",
+  "updated_at": "2027-01-02T19:43:47+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -382,8 +382,8 @@
           "title": "草莓价格大跳水！广州实探：红颜草莓低至20元/斤",
           "summary": "",
           "source": "凤凰网",
-          "url": "https://feng.ifeng.com",
-          "url_kind": "source",
+          "url": "https://m.sohu.com/a/1119295346_119778?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "url_kind": "article",
           "published_at": "2026-12-24T10:12:53.000Z",
           "category": "价格行情"
         }
