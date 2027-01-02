@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2027-01-02T19:46:15+08:00",
+  "updated_at": "2027-01-02T19:46:19+08:00",
   "schedule": "每天 18:00（北京时间）",
   "days": [
     {
@@ -850,8 +850,8 @@
           "title": "《解码科技史》 20261215 水果的进化",
           "summary": "",
           "source": "CCTV节目官网",
-          "url": "https://tv.cctv.com",
-          "url_kind": "source",
+          "url": "https://tv.cctv.com/2026/12/16/VIDElOx0af28A2m77ZEBlO4k261216.shtml",
+          "url_kind": "article",
           "published_at": "2026-12-16T01:26:00.000Z",
           "category": "行业动态"
         },
